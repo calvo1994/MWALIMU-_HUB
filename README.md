@@ -2292,5 +2292,331 @@ render();
 </script>
 </section>
 
+<section id="elimuplex-844">
+<style>
+#elimuplex-844{font-family:Arial,sans-serif;background:#f3f7fc;color:#17345b;padding:20px;border-radius:14px}
+#elimuplex-844 h2,#elimuplex-844 h3{color:#0756a5}
+#elimuplex-844 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:15px 0}
+#elimuplex-844 input,#elimuplex-844 select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbcce0;border-radius:8px}
+#elimuplex-844 article{background:white;padding:18px;margin:12px 0;border-left:5px solid #0874ce;border-radius:10px}
+#elimuplex-844 li{margin:7px 0}
+#elimuplex-844 button{background:#0756a5;color:white;border:0;border-radius:7px;padding:10px 15px;cursor:pointer}
+#elimuplex-844 .answers{display:none;background:#edf6ff;padding:12px;margin-top:10px;border-radius:8px}
+</style>
+
+<h2>ELIMUPLEX – 8-4-4 Curriculum Archive</h2>
+<p>Primary Classes 1–8 | Secondary Forms 1–4</p>
+
+<div class="filters">
+<select id="e844-level">
+<option value="all">All levels</option>
+<option value="Primary">Primary</option>
+<option value="Secondary">Secondary</option>
+</select>
+<select id="e844-grade">
+<option value="all">All classes and forms</option>
+<option>Class 1</option><option>Class 2</option><option>Class 3</option>
+<option>Class 4</option><option>Class 5</option><option>Class 6</option>
+<option>Class 7</option><option>Class 8</option>
+<option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>
+</select>
+<select id="e844-subject">
+<option value="all">All subjects</option>
+<option>English</option><option>Kiswahili</option><option>Mathematics</option>
+<option>Science</option><option>Social Studies</option><option>CRE</option>
+<option>Biology</option><option>Chemistry</option><option>Physics</option>
+<option>History</option><option>Geography</option><option>Business Studies</option>
+</select>
+<input id="e844-search" placeholder="Search topic or keyword...">
+</div>
+<div id="e844-results"></div>
+
+<script>
+(()=>{
+const lessons=[
+{
+l:"Primary",g:"Class 1",s:"English",t:"Nouns",
+o:"Identify naming words in everyday communication.",
+n:["A noun is a naming word.","Nouns name people, animals, places and things.","A person may be a teacher, child or farmer.","An animal may be a cow, goat or dog.","A place may be a school, home or market.","A thing may be a book, chair or pencil."],
+e:["The girl is reading. Girl is a noun.","The dog is running. Dog is a noun."],
+a:"Write five names of people, animals and things around your home.",
+q:["What is a noun?","Identify the noun: The boy is playing.","Give two examples of nouns."],
+ans:["A naming word.","Boy.","Teacher and school, for example."]
+},
+{
+l:"Primary",g:"Class 2",s:"Mathematics",t:"Addition and Subtraction",
+o:"Add and subtract whole numbers.",
+n:["Addition means putting quantities together.","The plus sign (+) shows addition.","Subtraction means taking one quantity away from another.","The minus sign (−) shows subtraction.","Numbers should be arranged according to place value when working with larger numbers.","Check subtraction by adding the answer to the number subtracted."],
+e:["23 + 14 = 37.","45 − 12 = 33."],
+a:"Use stones or bottle tops to demonstrate addition and subtraction.",
+q:["Calculate 15 + 12.","Calculate 30 − 8.","What does the plus sign mean?"],
+ans:["27.","22.","Addition."]
+},
+{
+l:"Primary",g:"Class 3",s:"Science",t:"Living and Non-Living Things",
+o:"Distinguish living things from non-living things.",
+n:["Living things have life.","Most living things grow, reproduce, need nutrients and respond to their surroundings.","Plants and animals are living things.","Non-living things do not carry out life processes.","Examples of non-living things include stones, desks and books.","Some non-living things move when acted upon, but movement alone does not make something living."],
+e:["A maize plant is living.","A stone is non-living."],
+a:"Sort pictures or objects into living and non-living groups.",
+q:["Give two examples of living things.","Give two examples of non-living things.","Do all moving things qualify as living things?"],
+ans:["A human being and a plant.","A stone and a desk.","No."]
+},
+{
+l:"Primary",g:"Class 4",s:"Kiswahili",t:"Aina za Maneno: Nomino",
+o:"Kutambua nomino katika sentensi.",
+n:["Nomino ni jina la mtu, mnyama, mahali au kitu.","Nomino za watu ni kama mwalimu, mwanafunzi na daktari.","Nomino za wanyama ni kama ng'ombe, mbuzi na paka.","Nomino za mahali ni kama shule, nyumbani na sokoni.","Nomino za vitu ni kama kitabu, kalamu na meza.","Nomino hutumika kujenga sentensi zenye maana."],
+e:["Mwalimu anafundisha. Neno mwalimu ni nomino.","Paka amelala. Neno paka ni nomino."],
+a:"Andika sentensi tano ukitumia nomino tofauti.",
+q:["Nomino ni nini?","Taja nomino mbili za wanyama.","Tambua nomino: Mtoto anakula."],
+ans:["Jina la mtu, mnyama, mahali au kitu.","Ng'ombe na mbuzi.","Mtoto."]
+},
+{
+l:"Primary",g:"Class 5",s:"Mathematics",t:"Fractions",
+o:"Recognise, compare and perform simple operations with fractions.",
+n:["A fraction represents part of a whole.","The numerator is the number above the fraction line.","The denominator is the number below the fraction line.","Equivalent fractions have the same value.","Fractions can be compared by using common denominators or other suitable methods.","A proper fraction has a numerator smaller than its denominator."],
+e:["1/2 = 2/4.","1/4 + 2/4 = 3/4."],
+a:"Divide a paper circle into equal parts and shade different fractions.",
+q:["Identify the numerator in 3/5.","Give an equivalent fraction for 1/2.","Calculate 1/4 + 2/4."],
+ans:["3.","2/4.","3/4."]
+},
+{
+l:"Primary",g:"Class 6",s:"Social Studies",t:"Map Reading",
+o:"Interpret basic features represented on maps.",
+n:["A map is a representation of an area as seen from above.","A title tells the subject or area represented by a map.","A key explains the symbols used on a map.","A compass direction helps identify north, south, east and west.","A scale shows the relationship between map distance and actual ground distance.","Symbols represent features such as roads, rivers, schools and settlements."],
+e:["A blue line may represent a river, depending on the map key.","A north arrow indicates the direction of north."],
+a:"Draw a simple map of your school and include a title, key and direction.",
+q:["What is a map key?","Name the four main compass directions.","What does a map scale show?"],
+ans:["It explains symbols on a map.","North, south, east and west.","The relationship between map distance and actual ground distance."]
+},
+{
+l:"Primary",g:"Class 7",s:"Science",t:"Human Nutrition",
+o:"Explain the functions of major food nutrients.",
+n:["Food provides energy and materials needed for growth and body maintenance.","Carbohydrates are a major source of energy.","Proteins support growth and repair of body tissues.","Fats provide stored energy and insulation.","Vitamins help regulate body processes.","Minerals support functions such as strong bones and healthy blood.","Water is needed for transport of substances and temperature regulation.","A balanced diet contains appropriate amounts of different nutrients."],
+e:["Rice is a source of carbohydrates.","Beans provide protein.","Fruits and vegetables provide vitamins and minerals."],
+a:"Prepare a balanced meal using locally available foods.",
+q:["Name two functions of proteins.","Give two sources of carbohydrates.","Why is water important?"],
+ans:["Growth and repair of body tissues.","Rice and maize, for example.","It supports transport of substances and temperature regulation."]
+},
+{
+l:"Primary",g:"Class 8",s:"Mathematics",t:"Percentage",
+o:"Calculate percentages of quantities.",
+n:["Percentage means per hundred.","The symbol for percentage is %.","To change a percentage into a fraction, write it over 100 and simplify.","To find a percentage of a quantity, multiply the quantity by the percentage expressed as a fraction or decimal.","Percentages are used in discounts, taxes, marks and statistics."],
+e:["25% = 25/100 = 1/4.","20% of 200 = 0.20 × 200 = 40."],
+a:"Calculate discounts on three imaginary items in a shop.",
+q:["Express 50% as a fraction.","Find 10% of 300.","Find 25% of 80."],
+ans:["1/2.","30.","20."]
+},
+{
+l:"Primary",g:"Class 8",s:"CRE",t:"Christian Values and Responsibility",
+o:"Explain how Christian values guide everyday behaviour.",
+n:["Christian teachings encourage love, honesty, kindness and forgiveness.","Love involves caring for God and other people.","Honesty means telling the truth and acting with integrity.","Forgiveness involves letting go of resentment and seeking reconciliation where possible.","Respect means recognising the dignity of other people.","Responsible behaviour includes making wise choices and accepting the consequences of actions.","The Bible provides teachings that guide Christian living."],
+e:["Helping a neighbour demonstrates kindness.","Returning a lost item demonstrates honesty."],
+a:"Discuss practical ways learners can show respect and honesty at school.",
+q:["Name three Christian values.","What is forgiveness?","Give one example of honesty."],
+ans:["Love, honesty and forgiveness, for example.","Letting go of resentment and seeking reconciliation where appropriate.","Returning a lost item to its owner."]
+},
+
+{
+l:"Secondary",g:"Form 1",s:"Mathematics",t:"Integers",
+o:"Perform operations involving positive and negative integers.",
+n:["Integers are whole numbers, their negatives and zero.","Positive integers are greater than zero.","Negative integers are less than zero.","When adding integers with the same sign, add their absolute values and keep the sign.","When adding integers with different signs, subtract the smaller absolute value from the larger and use the sign of the larger absolute value.","Multiplying or dividing two integers with the same sign gives a positive answer.","Multiplying or dividing integers with different signs gives a negative answer."],
+e:["−4 + 7 = 3.","−3 × 4 = −12.","−5 × −2 = 10."],
+a:"Use a number line to demonstrate addition and subtraction of integers.",
+q:["Calculate −5 + 8.","Calculate −4 × 3.","Calculate −6 × −2."],
+ans:["3.","−12.","12."]
+},
+{
+l:"Secondary",g:"Form 1",s:"Biology",t:"The Cell",
+o:"Describe cell structures and their functions.",
+n:["The cell is the basic unit of life.","The cell membrane regulates movement of substances into and out of the cell.","The cytoplasm contains structures involved in cell activities.","The nucleus controls many cell activities and contains genetic material.","Plant cells have a cell wall for support.","Chloroplasts contain chlorophyll and are involved in photosynthesis.","Mitochondria are sites of aerobic respiration."],
+e:["Onion epidermal cells can be observed using a light microscope.","Leaf cells may contain chloroplasts."],
+a:"Draw and label a plant cell and an animal cell.",
+q:["What is the function of the cell membrane?","Which structure contains genetic material?","Name one structure found in plant cells but not animal cells."],
+ans:["It controls movement of substances into and out of the cell.","The nucleus.","Cell wall or chloroplast."]
+},
+{
+l:"Secondary",g:"Form 1",s:"History",t:"Introduction to History",
+o:"Explain the meaning and importance of studying history.",
+n:["History is the study of past human activities and events.","Historians use evidence to investigate the past.","Sources include oral traditions, written records, archaeology and linguistics.","Primary sources are directly connected to the period or event being studied.","Secondary sources interpret or discuss historical evidence.","History helps societies understand change, continuity and identity.","Historical accounts should be examined critically for reliability and bias."],
+e:["An old diary is a primary source for its period.","A modern textbook explaining the diary is a secondary source."],
+a:"Interview an older community member about a historical event and record the account accurately.",
+q:["Define history.","Name three sources of historical information.","Why do historians examine sources critically?"],
+ans:["The study of past human activities and events.","Oral traditions, written records and archaeology.","To assess reliability, accuracy and bias."]
+},
+{
+l:"Secondary",g:"Form 2",s:"Chemistry",t:"Acids, Bases and Indicators",
+o:"Describe properties of acids and bases.",
+n:["Acids produce hydrogen ions in aqueous solution.","Bases neutralise acids.","Alkalis are bases that dissolve in water.","Indicators change colour depending on whether a substance is acidic or alkaline.","The pH scale is commonly used to describe acidity and alkalinity.","A pH below 7 is acidic, pH 7 is neutral and pH above 7 is alkaline at ordinary reference conditions.","Neutralisation is a reaction between an acid and a base."],
+e:["Litmus turns red in acidic solutions.","Litmus turns blue in alkaline solutions.","Hydrochloric acid reacts with sodium hydroxide to form salt and water."],
+a:"Use safe, teacher-approved indicator experiments to compare household solutions. Never taste chemicals.",
+q:["What is an acid?","What does pH 7 indicate?","What is neutralisation?"],
+ans:["A substance that produces hydrogen ions in aqueous solution.","A neutral solution.","A reaction between an acid and a base."]
+},
+{
+l:"Secondary",g:"Form 2",s:"Geography",t:"Weather and Climate",
+o:"Differentiate weather and climate and explain weather elements.",
+n:["Weather is the condition of the atmosphere at a particular place and time.","Climate is the average pattern of weather over a long period.","Temperature measures the degree of hotness or coldness.","Rainfall is measured using a rain gauge.","Wind direction can be observed using a wind vane.","Wind speed can be measured using an anemometer.","Humidity describes the amount of water vapour in the atmosphere.","Atmospheric pressure is measured using a barometer."],
+e:["A thermometer measures temperature.","A barometer measures atmospheric pressure."],
+a:"Keep a daily weather record and identify changes over one week.",
+q:["Differentiate weather and climate.","Name an instrument used to measure wind speed.","What is humidity?"],
+ans:["Weather is short-term atmospheric conditions; climate is the long-term average pattern.","Anemometer.","The amount of water vapour in the air."]
+},
+{
+l:"Secondary",g:"Form 2",s:"English",t:"Comprehension Skills",
+o:"Read a passage and answer questions accurately.",
+n:["Comprehension involves understanding information in a written passage.","Read the passage carefully before answering questions.","Identify the main idea and supporting details.","Use context to understand unfamiliar vocabulary.","Distinguish facts from opinions.","Inference involves drawing a conclusion from clues in a passage.","Answers should be relevant and supported by information in the text."],
+e:["If a passage says a learner studied every evening and improved, one may infer that regular study contributed to improvement."],
+a:"Read a newspaper article and write its main idea in two sentences.",
+q:["What is the main idea of a passage?","What is inference?","Why should answers be based on the passage?"],
+ans:["The central point or message.","A conclusion drawn from clues and evidence.","To ensure answers are relevant and supported."]
+},
+{
+l:"Secondary",g:"Form 3",s:"Physics",t:"Electric Current",
+o:"Explain current, voltage and resistance in simple electric circuits.",
+n:["Electric current is the rate of flow of electric charge.","Current is measured in amperes (A).","Potential difference is the energy transferred per unit charge between two points.","Potential difference is measured in volts (V).","Resistance is opposition to the flow of electric current.","Resistance is measured in ohms (Ω).","Ohm's law states that current is directly proportional to potential difference when physical conditions, especially temperature, remain constant.","The relationship is V = IR."],
+e:["If V = 12 V and R = 4 Ω, then I = V/R = 3 A."],
+a:"Draw a simple circuit diagram containing a cell, switch, resistor and ammeter.",
+q:["Define electric current.","State Ohm's law.","Find current when V = 10 V and R = 5 Ω."],
+ans:["The rate of flow of electric charge.","Current is directly proportional to potential difference when physical conditions remain constant.","2 A."]
+},
+{
+l:"Secondary",g:"Form 3",s:"Business Studies",t:"Entrepreneurship",
+o:"Explain the role of entrepreneurs in economic development.",
+n:["An entrepreneur identifies a business opportunity and organises resources to establish an enterprise.","Entrepreneurs take calculated risks.","They create employment opportunities.","They may introduce new products and methods of production.","Entrepreneurship can promote innovation and competition.","A business plan helps guide business activities.","Business success depends on planning, management and understanding customers."],
+e:["A person who starts a poultry enterprise is an entrepreneur.","A business may identify demand for affordable farm products."],
+a:"Prepare a business idea and identify its customers, resources and possible risks.",
+q:["Who is an entrepreneur?","Give two contributions of entrepreneurs.","Why is a business plan important?"],
+ans:["A person who identifies an opportunity and organises resources to establish a business.","Employment creation and innovation.","It guides business activities and planning."]
+},
+{
+l:"Secondary",g:"Form 3",s:"Kiswahili",t:"Insha za Hoja",
+o:"Kuandika insha yenye hoja zilizoelezwa vizuri.",
+n:["Insha ya hoja huwasilisha maoni kuhusu mada fulani.","Utangulizi hutambulisha mada na msimamo wa mwandishi.","Kila aya ya mwili inapaswa kuwa na hoja kuu.","Hoja huimarishwa kwa mifano na maelezo.","Lugha inapaswa kuwa sanifu na yenye mtiririko mzuri.","Hitimisho hufupisha msimamo na hoja muhimu.","Matumizi sahihi ya viunganishi huboresha mtiririko wa insha."],
+e:["Hoja: Elimu ni muhimu kwa maendeleo ya jamii.","Mfano: Elimu huongeza maarifa na nafasi za ajira."],
+a:"Andika insha ya hoja kuhusu umuhimu wa kuhifadhi mazingira.",
+q:["Insha ya hoja ni nini?","Taja sehemu tatu kuu za insha.","Kwa nini mifano ni muhimu katika hoja?"],
+ans:["Insha inayowasilisha na kueleza maoni kuhusu mada.","Utangulizi, mwili na hitimisho.","Husaidia kufafanua na kuimarisha hoja."]
+},
+{
+l:"Secondary",g:"Form 4",s:"Mathematics",t:"Quadratic Equations",
+o:"Solve quadratic equations using suitable methods.",
+n:["A quadratic equation has the general form ax² + bx + c = 0, where a is not zero.","The highest power of the variable is two.","Quadratic equations may be solved by factorisation, completing the square or the quadratic formula.","The solutions are also called roots.","A quadratic equation may have two distinct real roots, one repeated real root or no real roots depending on its discriminant.","The discriminant is b² − 4ac."],
+e:["x² − 5x + 6 = 0.","Factorising gives (x − 2)(x − 3) = 0.","Therefore x = 2 or x = 3."],
+a:"Solve three quadratic equations by factorisation and check your answers by substitution.",
+q:["What is a quadratic equation?","Solve x² − 7x + 12 = 0.","State the quadratic formula."],
+ans:["An equation of degree two.","x = 3 or x = 4.","x = (−b ± √(b² − 4ac)) / 2a."]
+},
+{
+l:"Secondary",g:"Form 4",s:"Biology",t:"Genetics and Inheritance",
+o:"Explain the transmission of hereditary characteristics.",
+n:["Genetics is the study of heredity and variation.","Genes are units of inheritance found on chromosomes.","Alleles are alternative forms of a gene.","A genotype is the genetic constitution of an organism for a trait.","A phenotype is the observable expression of a trait.","A dominant allele can be expressed in a heterozygous condition in simple Mendelian inheritance.","A recessive allele is expressed when no dominant allele masks it.","A Punnett square can be used to predict possible genetic combinations."],
+e:["For Tt × Tt, the possible genotypes are TT, Tt, Tt and tt.","The expected genotypic ratio is 1:2:1."],
+a:"Construct a Punnett square for a simple monohybrid cross.",
+q:["Define heredity.","Differentiate genotype and phenotype.","What is an allele?"],
+ans:["The passing of characteristics from parents to offspring.","Genotype is genetic constitution; phenotype is observable expression.","An alternative form of a gene."]
+},
+{
+l:"Secondary",g:"Form 4",s:"Geography",t:"Environmental Conservation",
+o:"Explain environmental problems and sustainable management.",
+n:["Environmental conservation involves protecting and responsibly managing natural resources.","Deforestation reduces forest cover and may increase soil erosion.","Soil erosion removes fertile topsoil through agents such as water and wind.","Pollution affects air, water and land quality.","Climate change involves long-term changes in climate patterns.","Afforestation involves establishing forests on land that has not recently been forested.","Reforestation involves restoring tree cover in previously forested areas.","Community participation and sustainable resource use support conservation."],
+e:["Terracing can reduce soil erosion on slopes.","Proper waste management can reduce land and water pollution."],
+a:"Identify an environmental problem in your area and propose three practical solutions.",
+q:["Define environmental conservation.","Give two effects of deforestation.","Differentiate afforestation and reforestation."],
+ans:["Protection and responsible management of natural resources.","Soil erosion and loss of habitats, for example.","Afforestation establishes forest cover on land not recently forested; reforestation restores tree cover in previously forested areas."]
+},
+{
+l:"Secondary",g:"Form 4",s:"CRE",t:"Christian Ethics and Social Responsibility",
+o:"Apply Christian teachings to social and moral issues.",
+n:["Christian ethics are moral principles informed by Christian teachings.","The Bible encourages love, justice, truthfulness and compassion.","Human dignity means every person deserves respect.","Responsible stewardship involves caring for the environment and resources.","Forgiveness promotes reconciliation and peaceful relationships.","Christians are encouraged to help people in need.","Moral decisions should consider their effects on individuals and society."],
+e:["Supporting vulnerable people demonstrates compassion.","Rejecting corruption demonstrates integrity."],
+a:"Discuss how Christian teachings can guide responsible citizenship.",
+q:["What is Christian ethics?","Name three Christian values.","What is stewardship?"],
+ans:["Moral principles informed by Christian teachings.","Love, justice and truthfulness, for example.","Responsible care and management of resources."]
+}
+];
+
+const root=document.getElementById("elimuplex-844");
+const level=root.querySelector("#e844-level");
+const grade=root.querySelector("#e844-grade");
+const subject=root.querySelector("#e844-subject");
+const search=root.querySelector("#e844-search");
+const results=root.querySelector("#e844-results");
+
+function add(tag,value,parent){
+const el=document.createElement(tag);
+el.textContent=value;
+parent.appendChild(el);
+return el;
+}
+
+function render(){
+const l=level.value,g=grade.value,su=subject.value;
+const term=search.value.toLowerCase().trim();
+
+const found=lessons.filter(x=>
+(l==="all"||x.l===l)&&
+(g==="all"||x.g===g)&&
+(su==="all"||x.s===su)&&
+(x.t+" "+x.s+" "+x.n.join(" ")+" "+x.e.join(" ")).toLowerCase().includes(term)
+);
+
+results.replaceChildren();
+add("p",found.length+" lessons found.",results);
+
+found.forEach(x=>{
+const card=document.createElement("article");
+add("h3",x.t,card);
+add("p",x.l+" | "+x.g+" | "+x.s,card);
+add("h4","Learning objective",card);
+add("p",x.o,card);
+add("h4","Notes",card);
+
+const notes=document.createElement("ul");
+x.n.forEach(v=>add("li",v,notes));
+card.appendChild(notes);
+
+add("h4","Examples",card);
+const examples=document.createElement("ul");
+x.e.forEach(v=>add("li",v,examples));
+card.appendChild(examples);
+
+add("h4","Activity",card);
+add("p",x.a,card);
+add("h4","Revision questions",card);
+
+x.q.forEach((v,i)=>add("p",(i+1)+". "+v,card));
+
+const button=add("button","Show answers",card);
+const answers=document.createElement("div");
+answers.className="answers";
+x.ans.forEach((v,i)=>add("p",(i+1)+". "+v,answers));
+card.appendChild(answers);
+
+button.addEventListener("click",()=>{
+const visible=answers.style.display==="block";
+answers.style.display=visible?"none":"block";
+button.textContent=visible?"Show answers":"Hide answers";
+});
+
+results.appendChild(card);
+});
+}
+
+level.addEventListener("change",()=>{
+grade.value="all";
+render();
+});
+grade.addEventListener("change",()=>{
+if(grade.value.startsWith("Class"))level.value="Primary";
+if(grade.value.startsWith("Form"))level.value="Secondary";
+render();
+});
+subject.addEventListener("change",render);
+search.addEventListener("input",render);
+render();
+})();
+</script>
+</section>
+
 </body>
 </html>
