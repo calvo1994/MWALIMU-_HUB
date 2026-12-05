@@ -3060,5 +3060,138 @@ showHistory();
 </script>
 </section>
 
+<section id="elimuplex-teacher-exams" style="padding:25px;margin:25px auto;max-width:1100px;background:#f2f7ff;border-radius:18px;font-family:Arial,sans-serif;color:#17345f">
+  <h2 style="color:#0756a6">ELIMUPLEX – Teacher Examination Manager</h2>
+  <p>Create, save and manage your own examination questions.</p>
+
+  <div style="background:white;padding:18px;border-radius:12px;margin-bottom:18px">
+    <h3>Add a question</h3>
+    <label>Curriculum</label>
+    <select id="epTcurr" style="width:100%;padding:10px;margin:7px 0">
+      <option>CBC</option><option>8-4-4</option>
+    </select>
+    <label>Grade / Class / Form</label>
+    <select id="epTgrade" style="width:100%;padding:10px;margin:7px 0">
+      <option>Play Group</option><option>PP1</option><option>PP2</option>
+      <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+      <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+      <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+      <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+      <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+      <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+      <option>Class 7</option><option>Class 8</option>
+      <option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>
+    </select>
+    <label>Subject / Learning Area</label>
+    <input id="epTsubject" placeholder="e.g. Mathematics, English, CRE" style="width:100%;box-sizing:border-box;padding:10px;margin:7px 0">
+    <label>Question</label>
+    <textarea id="epTquestion" placeholder="Type your examination question..." style="width:100%;box-sizing:border-box;padding:10px;margin:7px 0;min-height:85px"></textarea>
+    <label>Option A</label><input id="epTA" style="width:100%;box-sizing:border-box;padding:9px;margin:5px 0">
+    <label>Option B</label><input id="epTB" style="width:100%;box-sizing:border-box;padding:9px;margin:5px 0">
+    <label>Option C</label><input id="epTC" style="width:100%;box-sizing:border-box;padding:9px;margin:5px 0">
+    <label>Option D</label><input id="epTD" style="width:100%;box-sizing:border-box;padding:9px;margin:5px 0">
+    <label>Correct answer</label>
+    <select id="epTanswer" style="width:100%;padding:10px;margin:7px 0">
+      <option value="A">Option A</option><option value="B">Option B</option>
+      <option value="C">Option C</option><option value="D">Option D</option>
+    </select>
+    <label>Marks</label>
+    <input id="epTmarks" type="number" min="1" value="1" style="width:100%;box-sizing:border-box;padding:10px;margin:7px 0">
+    <button id="epTsave" style="background:#0756a6;color:white;border:0;padding:13px 22px;border-radius:8px;cursor:pointer;margin-top:12px">Save Question</button>
+    <p id="epTmessage" role="status"></p>
+  </div>
+
+  <div style="background:white;padding:18px;border-radius:12px">
+    <h3>Saved Questions</h3>
+    <input id="epTsearch" placeholder="Search by subject, grade or question..." style="width:100%;box-sizing:border-box;padding:11px;margin-bottom:12px">
+    <div id="epTlist"></div>
+    <p id="epTtotal" style="font-weight:bold;color:#0756a6"></p>
+  </div>
+</section>
+
+<script>
+(function(){
+  const key="elimuplexTeacherQuestionBank";
+  let questions=[];
+  try{questions=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){questions=[];}
+  if(!Array.isArray(questions))questions=[];
+
+  const el=id=>document.getElementById(id);
+  const save=()=>localStorage.setItem(key,JSON.stringify(questions));
+
+  function render(){
+    const list=el("epTlist");
+    list.replaceChildren();
+    const term=el("epTsearch").value.toLowerCase();
+    const filtered=questions.filter(q=>
+      [q.curriculum,q.grade,q.subject,q.question].join(" ").toLowerCase().includes(term)
+    );
+    filtered.forEach(q=>{
+      const card=document.createElement("div");
+      card.style.cssText="border:1px solid #d6e4f5;padding:13px;border-radius:10px;margin:10px 0";
+      const heading=document.createElement("strong");
+      heading.textContent=q.subject+" – "+q.grade+" ("+q.curriculum+")";
+      card.appendChild(heading);
+      const question=document.createElement("p");
+      question.textContent=q.question;
+      card.appendChild(question);
+      ["A","B","C","D"].forEach(letter=>{
+        const p=document.createElement("p");
+        p.textContent=letter+". "+q.options[letter];
+        card.appendChild(p);
+      });
+      const answer=document.createElement("p");
+      answer.textContent="Correct answer: "+q.answer+" | Marks: "+q.marks;
+      answer.style.color="#087443";
+      card.appendChild(answer);
+      const del=document.createElement("button");
+      del.textContent="Delete question";
+      del.style.cssText="background:#b42318;color:white;padding:9px;border:0;border-radius:6px;cursor:pointer";
+      del.addEventListener("click",()=>{
+        if(confirm("Delete this question?")){
+          questions=questions.filter(item=>item.id!==q.id);
+          save();render();
+        }
+      });
+      card.appendChild(del);
+      list.appendChild(card);
+    });
+    el("epTtotal").textContent="Showing "+filtered.length+" of "+questions.length+" saved questions";
+    if(!filtered.length)list.textContent="No matching questions found.";
+  }
+
+  el("epTsave").addEventListener("click",()=>{
+    const subject=el("epTsubject").value.trim();
+    const question=el("epTquestion").value.trim();
+    const options={A:el("epTA").value.trim(),B:el("epTB").value.trim(),C:el("epTC").value.trim(),D:el("epTD").value.trim()};
+    const marks=Number(el("epTmarks").value);
+    if(!subject||!question||Object.values(options).some(v=>!v)||!Number.isInteger(marks)||marks<1){
+      el("epTmessage").textContent="Please complete every field and enter valid marks.";
+      return;
+    }
+    questions.push({
+      id:Date.now().toString()+"-"+Math.random().toString(36).slice(2),
+      curriculum:el("epTcurr").value,
+      grade:el("epTgrade").value,
+      subject,question,options,
+      answer:el("epTanswer").value,marks
+    });
+    try{
+      save();
+      el("epTmessage").textContent="Question saved successfully!";
+      ["epTsubject","epTquestion","epTA","epTB","epTC","epTD"].forEach(id=>el(id).value="");
+      el("epTmarks").value="1";
+      render();
+    }catch(e){
+      questions.pop();
+      el("epTmessage").textContent="Unable to save. Your browser storage may be full.";
+    }
+  });
+
+  el("epTsearch").addEventListener("input",render);
+  render();
+})();
+</script>
+
 </body>
 </html>
