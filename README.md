@@ -1975,5 +1975,322 @@ render();
 </script>
 </section>
 
+<section id="elimuplex-senior">
+<style>
+#elimuplex-senior{font-family:Arial,sans-serif;background:#f3f7fc;color:#17345b;padding:20px;border-radius:14px}
+#elimuplex-senior h2,#elimuplex-senior h3{color:#0756a5}
+#elimuplex-senior .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:15px 0}
+#elimuplex-senior input,#elimuplex-senior select{padding:12px;border:1px solid #bbcce0;border-radius:8px;width:100%;box-sizing:border-box}
+#elimuplex-senior article{background:white;padding:18px;margin:12px 0;border-left:5px solid #0874ce;border-radius:10px}
+#elimuplex-senior li{margin:7px 0}
+#elimuplex-senior button{background:#0756a5;color:white;padding:10px 15px;border:0;border-radius:7px;cursor:pointer}
+#elimuplex-senior .answers{display:none;background:#edf6ff;padding:12px;margin-top:10px;border-radius:8px}
+</style>
+
+<h2>ELIMUPLEX – Senior School Notes</h2>
+<p>Grades 10, 11 and 12 | STEM | Social Sciences | Arts & Sports Science</p>
+
+<div class="filters">
+<select id="es-grade">
+<option value="all">All grades</option>
+<option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+</select>
+<select id="es-pathway">
+<option value="all">All pathways</option>
+<option>STEM</option>
+<option>Social Sciences</option>
+<option>Arts & Sports Science</option>
+</select>
+<input id="es-search" placeholder="Search subject or topic...">
+</div>
+<div id="es-results"></div>
+
+<script>
+(()=>{
+const lessons=[
+{
+g:"Grade 10",p:"STEM",a:"Mathematics",t:"Functions and Relations",
+o:"Understand relations, functions, domain and range.",
+n:["A relation is a connection between elements of two sets.","A function is a relation in which every input has exactly one output.","The domain is the set of allowed input values.","The range is the set of output values produced by a function.","A function may be represented using a table, mapping diagram, graph or equation.","The notation f(x) represents the output of a function for an input x."],
+e:["If f(x)=2x+3, then f(2)=2(2)+3=7.","For f(x)=x², f(3)=9."],
+act:"Create a table of values for f(x)=2x+1 and draw its graph.",
+q:["What is a function?","Find f(4) if f(x)=3x+2.","What is the domain?"],
+ans:["A relation where each input has exactly one output.","14.","The set of allowed input values."]
+},
+{
+g:"Grade 10",p:"STEM",a:"Biology",t:"Cell Structure and Functions",
+o:"Describe the structure and functions of cell components.",
+n:["The cell is the basic structural and functional unit of living organisms.","The cell membrane controls movement of substances into and out of the cell.","The cytoplasm is where many chemical reactions take place.","The nucleus contains genetic material and controls many cell activities.","Mitochondria release energy through cellular respiration.","Plant cells have a cell wall and chloroplasts in addition to structures found in animal cells.","Chloroplasts contain chlorophyll for photosynthesis."],
+e:["A cheek cell is an example of an animal cell.","A leaf cell is an example of a plant cell."],
+act:"Draw and label plant and animal cells, showing their main structures.",
+q:["What is the basic unit of life?","What is the function of the nucleus?","Which organelle is associated with photosynthesis?"],
+ans:["The cell.","It contains genetic material and controls cell activities.","Chloroplast."]
+},
+{
+g:"Grade 10",p:"STEM",a:"Chemistry",t:"Introduction to Atomic Structure",
+o:"Explain the basic structure of an atom.",
+n:["An atom is the smallest unit of an element that retains its chemical properties.","The nucleus contains protons and neutrons.","Protons have a positive electrical charge.","Neutrons have no electrical charge.","Electrons have a negative electrical charge and occupy regions around the nucleus.","The atomic number is the number of protons in an atom.","In a neutral atom, the number of protons equals the number of electrons."],
+e:["A neutral carbon atom has 6 protons and 6 electrons.","The mass number is the total number of protons and neutrons."],
+act:"Draw simple atomic models and identify protons, neutrons and electrons.",
+q:["Where are protons found?","What charge does an electron have?","What is atomic number?"],
+ans:["In the nucleus.","Negative.","The number of protons in an atom."]
+},
+{
+g:"Grade 10",p:"Social Sciences",a:"History",t:"Sources of Historical Information",
+o:"Identify and evaluate sources used in studying the past.",
+n:["History is the study of past human experiences and events.","Primary sources are materials produced during the period being studied or by people directly involved.","Secondary sources interpret or discuss information from primary and other sources.","Oral traditions transmit historical information through spoken accounts.","Archaeological evidence includes objects and remains from past societies.","Historians compare sources to assess accuracy, reliability and possible bias.","Historical evidence should be interpreted in its context."],
+e:["An old letter is a primary source for the period in which it was written.","A modern textbook discussing that letter is a secondary source."],
+act:"Compare an oral account and a written source about a local historical event.",
+q:["What is a primary source?","Give two examples of historical sources.","Why should historians compare sources?"],
+ans:["A source from the period or directly connected to the event.","Oral accounts and written records.","To assess accuracy, reliability and bias."]
+},
+{
+g:"Grade 10",p:"Social Sciences",a:"Geography",t:"Weather and Climate",
+o:"Differentiate weather from climate and identify weather elements.",
+n:["Weather describes the atmospheric conditions of a place over a short period.","Climate describes average weather patterns over a long period, usually decades.","Temperature measures how hot or cold the atmosphere is.","Rainfall is precipitation that reaches the ground as water.","Wind is moving air.","Humidity describes the amount of water vapour in the air.","Weather instruments help collect atmospheric information."],
+e:["A thermometer measures temperature.","A rain gauge measures rainfall.","A wind vane indicates wind direction."],
+act:"Record daily weather conditions for one week and compare the observations.",
+q:["Differentiate weather and climate.","Which instrument measures rainfall?","What is humidity?"],
+ans:["Weather is short-term atmospheric conditions; climate is the long-term pattern.","Rain gauge.","The amount of water vapour in the air."]
+},
+{
+g:"Grade 10",p:"Social Sciences",a:"Business Studies",t:"Entrepreneurship and Business Planning",
+o:"Explain how business ideas are developed into plans.",
+n:["Entrepreneurship involves identifying opportunities and organising resources to create value.","A business idea may arise from an unmet need or a problem in society.","Market research helps identify customers, competitors and demand.","A business plan describes objectives, products, operations and financial expectations.","Start-up capital is the money or resources needed to begin a business.","A budget estimates expected income and expenditure.","Ethical business practices promote trust and responsible operations."],
+e:["A learner identifies demand for affordable school snacks.","Market research helps estimate customer demand and suitable prices."],
+act:"Develop a one-page business plan for a small school-based enterprise.",
+q:["What is entrepreneurship?","Why is market research important?","What is a business plan?"],
+ans:["Identifying opportunities and organising resources to create value.","It helps understand customers, competitors and demand.","A document outlining business goals and how the business will operate."]
+},
+{
+g:"Grade 10",p:"Arts & Sports Science",a:"Creative Arts",t:"Elements and Principles of Design",
+o:"Apply design elements and principles in creative work.",
+n:["Line, shape, form, colour, texture and space are elements of design.","Balance refers to the visual distribution of elements.","Contrast creates differences that attract attention.","Emphasis makes a particular part of an artwork stand out.","Pattern involves repetition of elements.","Proportion concerns the relative size of parts of a composition.","Artists use these principles to organise visual information."],
+e:["A poster may use contrast to make its title visible.","Repeated shapes can create a pattern."],
+act:"Design a poster promoting environmental conservation using at least four design principles.",
+q:["Name four elements of design.","What is contrast?","What is balance?"],
+ans:["Line, shape, colour and texture.","A noticeable difference between visual elements.","The distribution of visual weight in a composition."]
+},
+{
+g:"Grade 10",p:"Arts & Sports Science",a:"Sports Science",t:"Physical Fitness and Training",
+o:"Explain components of fitness and safe training principles.",
+n:["Physical fitness supports effective performance in physical activities.","Cardiorespiratory endurance is the ability of the heart and lungs to support sustained activity.","Muscular strength is the ability of a muscle to exert force.","Muscular endurance is the ability to repeat or sustain muscular activity.","Flexibility is the range of movement available at a joint.","Training should be progressive and suitable for the participant.","Rest, hydration, nutrition and correct technique support safe exercise."],
+e:["Jogging develops endurance.","Resistance exercises can develop muscular strength.","Stretching can improve flexibility."],
+act:"Prepare a simple fitness plan with warm-up, activity, cool-down and rest.",
+q:["What is flexibility?","Differentiate strength and endurance.","Why is recovery important?"],
+ans:["The range of movement available at a joint.","Strength is the ability to exert force; endurance is the ability to sustain or repeat activity.","It allows the body to recover and adapt."]
+},
+
+{
+g:"Grade 11",p:"STEM",a:"Mathematics",t:"Sequences and Series",
+o:"Identify patterns and calculate terms in sequences.",
+n:["A sequence is an ordered list of numbers following a rule.","An arithmetic sequence has a constant difference between consecutive terms.","A geometric sequence has a constant ratio between consecutive terms.","The common difference is found by subtracting one term from the next.","The common ratio is found by dividing a term by the preceding term.","A series is the sum of the terms of a sequence.","Recognising patterns helps predict later terms."],
+e:["Arithmetic sequence: 2, 5, 8, 11. Common difference = 3.","Geometric sequence: 3, 6, 12, 24. Common ratio = 2."],
+act:"Create two sequences and explain the rule used to generate each one.",
+q:["What is a sequence?","Find the next term: 4, 7, 10, 13.","What is a common ratio?"],
+ans:["An ordered list of numbers following a rule.","16.","The constant multiplier between consecutive terms in a geometric sequence."]
+},
+{
+g:"Grade 11",p:"STEM",a:"Physics",t:"Motion and Newton's Laws",
+o:"Explain motion and the relationship between force and acceleration.",
+n:["Motion is a change in position over time.","Distance is the total length of the path travelled.","Displacement is the change in position in a specified direction.","Speed is distance travelled per unit time.","Velocity is displacement per unit time.","Acceleration is the rate of change of velocity.","Newton's first law describes inertia.","Newton's second law relates resultant force, mass and acceleration: F=ma.","Newton's third law states that interacting bodies exert equal and opposite forces on each other."],
+e:["A car travelling 100 metres in 5 seconds has an average speed of 20 m/s.","A 2 kg object accelerating at 3 m/s² experiences a resultant force of 6 N."],
+act:"Measure the time taken by a toy car to travel a known distance and calculate average speed.",
+q:["Define speed.","State Newton's second law.","Calculate force for mass 4 kg and acceleration 2 m/s²."],
+ans:["Distance travelled per unit time.","Resultant force equals mass multiplied by acceleration.","8 N."]
+},
+{
+g:"Grade 11",p:"STEM",a:"Computer Science",t:"Algorithms and Programming",
+o:"Develop logical steps to solve simple computational problems.",
+n:["An algorithm is a finite sequence of steps for solving a problem.","An algorithm should be clear, ordered and capable of producing the intended result.","Pseudocode describes an algorithm using structured language.","A flowchart represents steps using standard symbols.","A variable stores a value that may change during program execution.","Selection allows a program to make decisions.","Iteration repeats instructions while a condition is satisfied.","Testing helps identify errors in a program."],
+e:["IF mark >= 50 THEN display 'Pass' ELSE display 'Try again'.","A loop can repeat an instruction a specified number of times."],
+act:"Write pseudocode to calculate the average of three numbers.",
+q:["What is an algorithm?","What is iteration?","Why is program testing necessary?"],
+ans:["A finite sequence of steps for solving a problem.","Repeating instructions.","To identify errors and check whether the program works correctly."]
+},
+{
+g:"Grade 11",p:"Social Sciences",a:"History",t:"African Societies and Historical Change",
+o:"Explain factors that influence change in African societies.",
+n:["African societies have diverse histories, cultures and political systems.","Trade connected communities and encouraged the exchange of goods, ideas and technologies.","Migration influenced settlement patterns and cultural interaction.","Environmental conditions affected economic activities and settlement.","Political organisation changed in response to leadership, conflict and social needs.","Historical change should be examined using evidence from different communities and periods.","It is important to avoid treating Africa as a single uniform society."],
+e:["Long-distance trade linked different regions.","Migration contributed to language and cultural interaction."],
+act:"Research a local community's history and identify two factors that influenced change.",
+q:["Give two factors that influenced change in African societies.","How did trade influence communities?","Why is historical evidence important?"],
+ans:["Trade and migration, among others.","It encouraged exchange of goods, ideas and technologies.","It supports accurate interpretation of the past."]
+},
+{
+g:"Grade 11",p:"Social Sciences",a:"Geography",t:"Population Distribution and Migration",
+o:"Explain factors affecting population distribution and migration.",
+n:["Population distribution describes how people are spread across an area.","Population density is the number of people per unit area.","Physical factors include relief, climate, water availability and soils.","Human factors include employment, transport, security and services.","Migration is the movement of people from one place to another.","Push factors encourage people to leave an area.","Pull factors attract people to a destination.","Migration can affect labour supply, housing and public services."],
+e:["Employment opportunities may attract people to a town.","Drought may encourage movement away from an affected area."],
+act:"Draw a simple map showing areas of high and low population density in a selected region using available data.",
+q:["What is population density?","Give two push factors.","Give two pull factors."],
+ans:["The number of people per unit area.","Drought and insecurity, for example.","Employment and better services, for example."]
+},
+{
+g:"Grade 11",p:"Social Sciences",a:"Business Studies",t:"Marketing and Customer Care",
+o:"Explain marketing activities and the importance of customer relationships.",
+n:["Marketing involves identifying customer needs and satisfying them through products and services.","Market research helps a business understand its customers.","Product refers to the good or service offered.","Price is the amount charged for a product.","Place concerns how a product reaches customers.","Promotion communicates product information and encourages purchases.","Customer care involves treating customers fairly and responding to their needs.","Feedback can help a business improve its products and services."],
+e:["A shop may promote its products through posters.","A business may use customer feedback to improve product quality."],
+act:"Prepare a marketing plan for a simple product, identifying its customers and promotional method.",
+q:["What is marketing?","Name the four traditional marketing mix elements.","Why is customer feedback useful?"],
+ans:["Identifying and satisfying customer needs.","Product, price, place and promotion.","It helps improve products and services."]
+},
+{
+g:"Grade 11",p:"Arts & Sports Science",a:"Creative Arts",t:"Visual Communication and Media",
+o:"Explain how visual messages communicate ideas.",
+n:["Visual communication uses images, symbols, colour and layout to communicate messages.","A target audience is the group a message is intended to reach.","Typography concerns the arrangement and appearance of text.","Composition is the arrangement of elements in an artwork or design.","Visual hierarchy guides the viewer towards important information.","Ethical use of images includes respecting copyright and obtaining permission where necessary."],
+e:["A road safety poster uses symbols and short text.","A school campaign may use colour and images to attract attention."],
+act:"Design a campaign poster aimed at promoting responsible digital behaviour.",
+q:["What is visual communication?","What is typography?","What is a target audience?"],
+ans:["Communicating messages using visual elements.","The arrangement and appearance of text.","The group a message is intended to reach."]
+},
+{
+g:"Grade 11",p:"Arts & Sports Science",a:"Sports Science",t:"Sports Nutrition and Recovery",
+o:"Explain the role of nutrition, hydration and recovery in performance.",
+n:["Nutrition supplies energy and nutrients needed by the body.","Carbohydrates are an important source of energy during physical activity.","Proteins support growth and repair of body tissues.","Fats provide energy and support important body functions.","Vitamins and minerals help regulate body processes.","Water supports temperature regulation and normal body functions.","Recovery includes rest, sleep and appropriate nutrition.","Food and hydration needs vary according to activity, age and individual circumstances."],
+e:["Whole grains provide carbohydrates.","Eggs and beans provide protein.","Water helps replace fluids lost through sweating."],
+act:"Prepare a sample balanced meal plan for an active learner, considering different food groups.",
+q:["What is the role of carbohydrates?","Why is protein important?","Why do athletes need water?"],
+ans:["They provide energy.","It supports growth and tissue repair.","To maintain hydration and normal body functions."]
+},
+
+{
+g:"Grade 12",p:"STEM",a:"Mathematics",t:"Statistics and Data Interpretation",
+o:"Organise, analyse and interpret statistical data.",
+n:["Statistics involves collecting, organising, analysing and interpreting data.","Data may be qualitative or quantitative.","The mean is calculated by dividing the total of values by the number of values.","The median is the middle value when data is arranged in order.","The mode is the most frequently occurring value.","The range is the difference between the highest and lowest values.","Graphs help communicate patterns and comparisons.","The choice of statistical measure depends on the data and purpose of analysis."],
+e:["For 2, 4, 4, 6, 9, the mean is 5.","The median is 4.","The mode is 4.","The range is 7."],
+act:"Collect class data on a selected topic and calculate the mean, median, mode and range where appropriate.",
+q:["What is the mean?","Find the median of 3, 5, 7, 9, 11.","Find the range of 4, 8, 10, 15."],
+ans:["The sum of values divided by the number of values.","7.","11."]
+},
+{
+g:"Grade 12",p:"STEM",a:"Biology",t:"Genetics and Inheritance",
+o:"Explain basic principles of inheritance.",
+n:["Genetics is the study of heredity and variation.","Heredity is the passing of characteristics from parents to offspring.","Genes are units of hereditary information.","Genes are made of DNA.","Alleles are alternative forms of a gene.","A dominant allele is expressed in a heterozygous condition in simple Mendelian inheritance.","A recessive allele is expressed when no dominant allele masks it.","A genotype describes the genetic constitution for a trait.","A phenotype is the observable characteristic."],
+e:["In a simple model, T may represent a dominant allele for tallness and t a recessive allele.","Tt is heterozygous while TT and tt are homozygous."],
+act:"Use a simple Punnett square to investigate possible offspring genotypes from Tt × Tt.",
+q:["What is heredity?","What is a gene?","Differentiate genotype and phenotype."],
+ans:["Passing characteristics from parents to offspring.","A unit of hereditary information.","Genotype is genetic constitution; phenotype is an observable characteristic."]
+},
+{
+g:"Grade 12",p:"STEM",a:"Chemistry",t:"Chemical Reactions and Equations",
+o:"Represent chemical reactions using balanced equations.",
+n:["A chemical reaction changes reactants into products.","Reactants are substances present at the beginning of a reaction.","Products are substances formed during a reaction.","A chemical equation represents a reaction using chemical symbols and formulae.","A balanced equation has the same number of atoms of each element on both sides.","The law of conservation of mass states that mass is conserved in a closed system during a chemical reaction.","Coefficients are used to balance equations without changing chemical formulae."],
+e:["2H₂ + O₂ → 2H₂O.","The equation has four hydrogen atoms and two oxygen atoms on each side."],
+act:"Balance simple chemical equations and count atoms on both sides.",
+q:["What are reactants?","What are products?","Why must equations be balanced?"],
+ans:["Substances present at the beginning of a reaction.","Substances formed during a reaction.","To represent conservation of atoms and mass."]
+},
+{
+g:"Grade 12",p:"Social Sciences",a:"Geography",t:"Environmental Management and Sustainability",
+o:"Explain sustainable management of natural resources.",
+n:["The environment includes living and non-living components surrounding organisms.","Natural resources include water, soil, forests, minerals and wildlife.","Environmental degradation is the deterioration of environmental quality.","Pollution introduces harmful substances or energy into the environment.","Conservation involves protecting and responsibly managing resources.","Sustainable development meets present needs without compromising future generations' ability to meet their needs.","Community participation supports environmental management."],
+e:["Tree planting supports forest restoration.","Proper waste disposal reduces pollution.","Water harvesting supports water conservation."],
+act:"Conduct an environmental audit of the school and propose practical improvements.",
+q:["What is conservation?","What is environmental degradation?","Explain sustainable development."],
+ans:["Protection and responsible management of resources.","Deterioration of environmental quality.","Meeting present needs without compromising future generations."]
+},
+{
+g:"Grade 12",p:"Social Sciences",a:"History",t:"Historical Interpretation and Evidence",
+o:"Evaluate historical explanations using evidence and context.",
+n:["Historical interpretation involves explaining the meaning and significance of past events.","Historians use evidence to develop explanations.","Different historians may interpret the same evidence differently.","Context includes the social, economic, political and cultural conditions of a period.","Bias may influence how a source presents information.","Corroboration involves comparing different sources to check consistency.","A strong historical argument uses relevant evidence and clear reasoning."],
+e:["Compare two accounts of the same event.","Identify the author's purpose and intended audience."],
+act:"Analyse two accounts of a historical event and identify similarities, differences and possible bias.",
+q:["What is historical interpretation?","What is corroboration?","Why is context important?"],
+ans:["Explaining the meaning and significance of past events.","Comparing sources to check consistency.","It helps explain events within their historical conditions."]
+},
+{
+g:"Grade 12",p:"Social Sciences",a:"Business Studies",t:"Financial Management and Business Performance",
+o:"Explain basic financial statements and business performance.",
+n:["Financial management involves planning and controlling financial resources.","Revenue is income earned from business activities.","Expenses are costs incurred in operating a business.","Profit is the amount remaining when revenue exceeds expenses.","A cash flow statement records cash entering and leaving a business.","A balance sheet presents assets, liabilities and owner's equity at a particular date.","Financial records help managers make informed decisions.","Financial information should be accurate and handled responsibly."],
+e:["Revenue = KSh 50,000.","Expenses = KSh 35,000.","Profit = KSh 15,000."],
+act:"Prepare a simple income and expenditure statement using sample business figures.",
+q:["What is revenue?","What is profit?","Name two items shown on a balance sheet."],
+ans:["Income earned from business activities.","Revenue minus expenses when revenue exceeds expenses.","Assets and liabilities."]
+},
+{
+g:"Grade 12",p:"Arts & Sports Science",a:"Creative Arts",t:"Portfolio Development and Artistic Evaluation",
+o:"Develop and evaluate a portfolio of creative work.",
+n:["A portfolio is an organised collection of a learner's creative work.","It may include sketches, final pieces, photographs and reflections.","A concept explains the idea behind a creative work.","Documentation records the stages of development.","Evaluation considers strengths, weaknesses and intended impact.","Reflection helps a learner identify areas for improvement.","Copyright and attribution should be respected when using other people's work."],
+e:["A visual arts portfolio may contain preliminary sketches and finished artwork.","A performance portfolio may include scripts, rehearsal notes and recordings where permitted."],
+act:"Prepare a portfolio containing a concept statement, process documentation and selected final work.",
+q:["What is a portfolio?","Why is documentation important?","What is reflection?"],
+ans:["An organised collection of creative work.","It records the development process.","Thinking critically about one's work and identifying improvements."]
+},
+{
+g:"Grade 12",p:"Arts & Sports Science",a:"Sports Science",t:"Sports Performance and Injury Prevention",
+o:"Explain factors affecting performance and ways to reduce injury risk.",
+n:["Sports performance is influenced by physical, technical, tactical and psychological factors.","Fitness, skill, practice and appropriate preparation support performance.","An effective warm-up prepares the body for activity.","Correct technique reduces unnecessary strain.","Suitable equipment and safe playing conditions reduce injury risks.","Rest and recovery support adaptation to training.","Persistent pain or serious injury requires assessment by a qualified health professional."],
+e:["A gradual warm-up before a match.","Using correctly fitted protective equipment.","Following safe training progression."],
+act:"Develop a safe pre-training checklist for a selected sporting activity.",
+q:["Name three factors affecting performance.","Why is warm-up important?","Give two injury prevention measures."],
+ans:["Fitness, skill and psychological readiness, for example.","It prepares the body for activity.","Correct technique and suitable protective equipment."]
+}
+];
+
+const root=document.getElementById("elimuplex-senior");
+const grade=root.querySelector("#es-grade");
+const pathway=root.querySelector("#es-pathway");
+const search=root.querySelector("#es-search");
+const results=root.querySelector("#es-results");
+
+function add(tag,value,parent){
+const el=document.createElement(tag);
+el.textContent=value;
+parent.appendChild(el);
+return el;
+}
+
+function render(){
+const g=grade.value,p=pathway.value,s=search.value.toLowerCase().trim();
+const found=lessons.filter(x=>
+(g==="all"||x.g===g)&&
+(p==="all"||x.p===p)&&
+(x.t+" "+x.a+" "+x.n.join(" ")).toLowerCase().includes(s)
+);
+results.replaceChildren();
+add("p",found.length+" lessons found.",results);
+
+found.forEach(x=>{
+const card=document.createElement("article");
+add("h3",x.t,card);
+add("p",x.g+" | "+x.p+" | "+x.a,card);
+add("h4","Learning objectives",card);
+add("p",x.o,card);
+add("h4","Detailed notes",card);
+const ul=document.createElement("ul");
+x.n.forEach(v=>add("li",v,ul));
+card.appendChild(ul);
+add("h4","Examples",card);
+const examples=document.createElement("ul");
+x.e.forEach(v=>add("li",v,examples));
+card.appendChild(examples);
+add("h4","Learning activity",card);
+add("p",x.act,card);
+add("h4","Revision questions",card);
+x.q.forEach((v,i)=>add("p",(i+1)+". "+v,card));
+
+const btn=add("button","Show answers",card);
+const box=document.createElement("div");
+box.className="answers";
+x.ans.forEach((v,i)=>add("p",(i+1)+". "+v,box));
+btn.addEventListener("click",()=>{
+const open=box.style.display==="block";
+box.style.display=open?"none":"block";
+btn.textContent=open?"Show answers":"Hide answers";
+});
+card.appendChild(box);
+results.appendChild(card);
+});
+}
+
+grade.addEventListener("change",render);
+pathway.addEventListener("change",render);
+search.addEventListener("input",render);
+render();
+})();
+</script>
+</section>
+
 </body>
 </html>
