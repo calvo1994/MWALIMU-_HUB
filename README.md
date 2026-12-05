@@ -361,6 +361,45 @@ function openStudentDashboard(){
 }
 </script>
 
+<section style="padding:20px;background:#fff;border-radius:12px;margin:20px;">
+<h2 style="color:#075985;">Grade 7 Pre-Technical Studies</h2>
+
+<h3>Learning Topics</h3>
+
+<details>
+<summary>1. Introduction to Pre-Technical Studies</summary>
+<p>Meaning, importance and career opportunities in Pre-Technical Studies.</p>
+</details>
+
+<details>
+<summary>2. Safety in the Workshop</summary>
+<p>Workshop rules, personal protective equipment and accident prevention.</p>
+</details>
+
+<details>
+<summary>3. Materials and their Properties</summary>
+<p>Types of materials, their properties and uses.</p>
+</details>
+
+<details>
+<summary>4. Drawing and Design</summary>
+<p>Basic drawing instruments, lines and simple designs.</p>
+</details>
+
+<details>
+<summary>5. Tools and Equipment</summary>
+<p>Identification, uses, care and maintenance of tools.</p>
+</details>
+
+<h3>Revision Questions</h3>
+<ol>
+<li>Define Pre-Technical Studies.</li>
+<li>State four workshop safety rules.</li>
+<li>Name three materials used in construction.</li>
+<li>Give three examples of personal protective equipment.</li>
+<li>Explain why tools should be maintained.</li>
+</ol>
+</section>
 
 </body>
 
