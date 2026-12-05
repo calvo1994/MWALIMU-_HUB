@@ -2810,5 +2810,255 @@ style="position:fixed;right:16px;bottom:18px;z-index:9999;background:#0756a5;col
 Learning Centre
 </button>
 
+<section id="elimuplex-exams">
+<style>
+#elimuplex-exams{font-family:Arial,sans-serif;background:#f2f6fc;color:#17345b;padding:22px;border-radius:15px;margin:20px 0}
+#elimuplex-exams h2,#elimuplex-exams h3{color:#0756a5}
+#elimuplex-exams .exam-panel{background:white;border:1px solid #dce6f2;border-radius:12px;padding:18px;margin:14px 0}
+#elimuplex-exams select{width:100%;padding:12px;border:1px solid #bbcce0;border-radius:8px;margin:7px 0}
+#elimuplex-exams button{background:#0756a5;color:white;padding:11px 16px;border:0;border-radius:8px;cursor:pointer;margin:7px 5px 7px 0}
+#elimuplex-exams button:disabled{opacity:.5;cursor:not-allowed}
+#elimuplex-exams .question{border-bottom:1px solid #e4eaf2;padding:14px 0}
+#elimuplex-exams .option{display:block;padding:8px;margin:6px 0;background:#f3f7fc;border-radius:7px;cursor:pointer}
+#elimuplex-exams .option input{margin-right:8px}
+#elimuplex-exams .feedback{padding:12px;border-radius:8px;margin-top:8px}
+#elimuplex-exams .correct{background:#e5f6eb;color:#176437}
+#elimuplex-exams .wrong{background:#fff0ed;color:#a52b20}
+#elimuplex-exams .score{font-size:25px;font-weight:bold;color:#0756a5}
+</style>
+
+<h2>ELIMUPLEX Examination Centre</h2>
+<p>Practise, test your knowledge and receive instant feedback.</p>
+
+<div class="exam-panel">
+<h3>Set your examination</h3>
+<label for="exam-curriculum">Curriculum</label>
+<select id="exam-curriculum">
+<option value="CBC">CBC</option>
+<option value="844">8-4-4</option>
+</select>
+
+<label for="exam-grade">Grade or class</label>
+<select id="exam-grade">
+<option value="Grade 7">Grade 7</option>
+<option value="Grade 8">Grade 8</option>
+<option value="Grade 9">Grade 9</option>
+<option value="Grade 10">Grade 10</option>
+<option value="Grade 11">Grade 11</option>
+<option value="Grade 12">Grade 12</option>
+<option value="Class 1">Class 1</option>
+<option value="Class 2">Class 2</option>
+<option value="Class 3">Class 3</option>
+<option value="Class 4">Class 4</option>
+<option value="Class 5">Class 5</option>
+<option value="Class 6">Class 6</option>
+<option value="Class 7">Class 7</option>
+<option value="Class 8">Class 8</option>
+<option value="Form 1">Form 1</option>
+<option value="Form 2">Form 2</option>
+<option value="Form 3">Form 3</option>
+<option value="Form 4">Form 4</option>
+</select>
+
+<label for="exam-subject">Subject</label>
+<select id="exam-subject">
+<option>Mathematics</option>
+<option>English</option>
+<option>Kiswahili</option>
+<option>Science</option>
+<option>Integrated Science</option>
+<option>Biology</option>
+<option>Chemistry</option>
+<option>Physics</option>
+<option>History</option>
+<option>Geography</option>
+<option>CRE</option>
+<option>Business Studies</option>
+<option>Computer Studies</option>
+</select>
+
+<button id="exam-start">Start examination</button>
+</div>
+
+<div class="exam-panel" id="exam-paper" hidden>
+<h3 id="exam-heading">Examination paper</h3>
+<p id="exam-instructions">Select one answer for each question.</p>
+<form id="exam-form">
+<div id="exam-questions"></div>
+<button type="submit">Submit answers and mark</button>
+</form>
+</div>
+
+<div class="exam-panel" id="exam-results" hidden>
+<h3>Examination results</h3>
+<p class="score" id="exam-score"></p>
+<p id="exam-comment"></p>
+<div id="exam-review"></div>
+<button id="exam-retry">Try again</button>
+</div>
+
+<div class="exam-panel">
+<h3>My examination history</h3>
+<p id="exam-history">No examination attempted yet.</p>
+</div>
+
+<script>
+(()=>{
+const root=document.getElementById("elimuplex-exams");
+const $=id=>root.querySelector("#"+id);
+
+const bank=[
+{curriculum:"CBC",grade:"Grade 7",subject:"Integrated Science",q:"Which part of a plant cell contains chlorophyll?",o:["Nucleus","Chloroplast","Cell membrane","Cytoplasm"],a:1,why:"Chloroplasts contain chlorophyll, which absorbs light energy for photosynthesis."},
+{curriculum:"CBC",grade:"Grade 7",subject:"Integrated Science",q:"Which instrument measures temperature?",o:["Thermometer","Rain gauge","Barometer","Wind vane"],a:0,why:"A thermometer measures temperature."},
+{curriculum:"CBC",grade:"Grade 7",subject:"Mathematics",q:"Calculate 25% of 200.",o:["25","40","50","75"],a:2,why:"25/100 × 200 = 50."},
+{curriculum:"CBC",grade:"Grade 7",subject:"Mathematics",q:"What is 12 × 8?",o:["86","96","108","88"],a:1,why:"12 multiplied by 8 equals 96."},
+{curriculum:"CBC",grade:"Grade 7",subject:"English",q:"Which word is a noun?",o:["Quickly","Beautiful","Teacher","Run"],a:2,why:"Teacher names a person, so it is a noun."},
+{curriculum:"CBC",grade:"Grade 7",subject:"Social Studies",q:"Which direction is opposite east?",o:["North","West","South","North-east"],a:1,why:"West is opposite east."},
+{curriculum:"CBC",grade:"Grade 8",subject:"Mathematics",q:"Solve: 5x = 40.",o:["5","6","7","8"],a:3,why:"Divide both sides by 5. x = 8."},
+{curriculum:"CBC",grade:"Grade 8",subject:"Integrated Science",q:"Which gas is required for ordinary combustion?",o:["Nitrogen","Oxygen","Carbon dioxide","Hydrogen"],a:1,why:"Oxygen supports ordinary combustion."},
+{curriculum:"CBC",grade:"Grade 9",subject:"Mathematics",q:"Find the value of 3² + 4².",o:["12","25","49","14"],a:1,why:"9 + 16 = 25."},
+{curriculum:"CBC",grade:"Grade 9",subject:"English",q:"Which sentence is in the past tense?",o:["She walks home.","She is walking home.","She walked home.","She will walk home."],a:2,why:"Walked is the past tense of walk."},
+{curriculum:"CBC",grade:"Grade 10",subject:"Mathematics",q:"If f(x)=2x+3, find f(4).",o:["8","10","11","14"],a:2,why:"2(4)+3 = 11."},
+{curriculum:"CBC",grade:"Grade 10",subject:"Biology",q:"Which organelle is associated with aerobic respiration?",o:["Mitochondrion","Ribosome","Cell wall","Vacuole"],a:0,why:"Mitochondria are major sites of aerobic respiration."},
+{curriculum:"CBC",grade:"Grade 11",subject:"Physics",q:"What is the SI unit of force?",o:["Joule","Newton","Watt","Pascal"],a:1,why:"Force is measured in newtons (N)."},
+{curriculum:"CBC",grade:"Grade 12",subject:"Chemistry",q:"What is the atomic number of an element?",o:["Number of neutrons","Number of protons","Number of shells","Number of compounds"],a:1,why:"Atomic number is the number of protons in an atom."},
+
+{curriculum:"844",grade:"Class 4",subject:"Mathematics",q:"What is 125 + 75?",o:["175","190","200","225"],a:2,why:"125 + 75 = 200."},
+{curriculum:"844",grade:"Class 5",subject:"Mathematics",q:"What is 1/2 + 1/4?",o:["2/6","3/4","1/6","1/2"],a:1,why:"1/2 = 2/4, so 2/4 + 1/4 = 3/4."},
+{curriculum:"844",grade:"Class 6",subject:"Science",q:"Which organ pumps blood around the body?",o:["Lungs","Kidney","Heart","Stomach"],a:2,why:"The heart pumps blood around the body."},
+{curriculum:"844",grade:"Class 7",subject:"Science",q:"Which nutrient mainly supports growth and tissue repair?",o:["Protein","Water","Fibre","Salt"],a:0,why:"Proteins support growth and repair of body tissues."},
+{curriculum:"844",grade:"Class 8",subject:"Mathematics",q:"Find 10% of 500.",o:["5","10","50","100"],a:2,why:"10/100 × 500 = 50."},
+{curriculum:"844",grade:"Form 1",subject:"Biology",q:"What is the basic unit of life?",o:["Tissue","Organ","Cell","System"],a:2,why:"The cell is the basic structural and functional unit of life."},
+{curriculum:"844",grade:"Form 2",subject:"Chemistry",q:"A solution with pH 7 is generally:",o:["Acidic","Neutral","Alkaline","Corrosive"],a:1,why:"At ordinary reference conditions, pH 7 is neutral."},
+{curriculum:"844",grade:"Form 3",subject:"Physics",q:"What is the SI unit of electric current?",o:["Volt","Ohm","Ampere","Watt"],a:2,why:"Electric current is measured in amperes."},
+{curriculum:"844",grade:"Form 4",subject:"Mathematics",q:"Solve x² - 5x + 6 = 0.",o:["x=1 or 6","x=2 or 3","x=−2 or −3","x=0 or 5"],a:1,why:"(x−2)(x−3)=0, so x=2 or x=3."}
+];
+
+let current=[];
+let submitted=false;
+
+function getHistory(){
+try{return JSON.parse(localStorage.getItem("elimuplexExamHistory")||"[]")}
+catch(e){return []}
+}
+
+function saveHistory(item){
+const history=getHistory();
+history.unshift(item);
+localStorage.setItem("elimuplexExamHistory",JSON.stringify(history.slice(0,20)));
+showHistory();
+}
+
+function showHistory(){
+const history=getHistory();
+$("exam-history").textContent=history.length?
+history.map(x=>x.date+" — "+x.grade+" "+x.subject+": "+x.score+"/"+x.total).join(" | "):
+"No examination attempted yet.";
+}
+
+function start(){
+const curriculum=$("exam-curriculum").value;
+const grade=$("exam-grade").value;
+const subject=$("exam-subject").value;
+
+current=bank.filter(x=>x.curriculum===curriculum&&x.grade===grade&&x.subject===subject);
+
+if(!current.length){
+alert("No sample questions are available for this selection yet. Try a different grade or subject.");
+return;
+}
+
+submitted=false;
+$("exam-paper").hidden=false;
+$("exam-results").hidden=true;
+$("exam-heading").textContent=grade+" — "+subject+" Examination";
+$("exam-instructions").textContent=current.length+" sample questions. Select one answer for each question.";
+
+const paper=$("exam-questions");
+paper.replaceChildren();
+
+current.forEach((item,index)=>{
+const block=document.createElement("div");
+block.className="question";
+const title=document.createElement("h4");
+title.textContent=(index+1)+". "+item.q;
+block.appendChild(title);
+
+item.o.forEach((option,i)=>{
+const label=document.createElement("label");
+label.className="option";
+const radio=document.createElement("input");
+radio.type="radio";
+radio.name="question"+index;
+radio.value=i;
+label.appendChild(radio);
+label.appendChild(document.createTextNode(option));
+block.appendChild(label);
+});
+paper.appendChild(block);
+});
+
+$("exam-paper").scrollIntoView({behavior:"smooth"});
+}
+
+function mark(event){
+event.preventDefault();
+if(submitted)return;
+
+let score=0;
+const review=$("exam-review");
+review.replaceChildren();
+
+current.forEach((item,index)=>{
+const selected=root.querySelector('input[name="question'+index+'"]:checked');
+const chosen=selected?Number(selected.value):-1;
+const correct=chosen===item.a;
+if(correct)score++;
+
+const box=document.createElement("div");
+box.className="feedback "+(correct?"correct":"wrong");
+const heading=document.createElement("strong");
+heading.textContent="Question "+(index+1)+": "+(correct?"Correct":"Incorrect");
+box.appendChild(heading);
+
+const detail=document.createElement("p");
+detail.textContent="Correct answer: "+item.o[item.a]+". "+item.why;
+box.appendChild(detail);
+review.appendChild(box);
+});
+
+const percent=Math.round(score/current.length*100);
+$("exam-score").textContent=score+" / "+current.length+" ("+percent+"%)";
+$("exam-comment").textContent=
+percent>=80?"Excellent work! Keep practising.":
+percent>=50?"Good effort. Review the explanations and try again.":
+"Keep learning. Study the notes and attempt another practice test.";
+
+$("exam-results").hidden=false;
+$("exam-results").scrollIntoView({behavior:"smooth"});
+
+saveHistory({
+date:new Date().toLocaleDateString(),
+grade:$("exam-grade").value,
+subject:$("exam-subject").value,
+score:score,
+total:current.length
+});
+
+submitted=true;
+}
+
+$("exam-start").addEventListener("click",start);
+$("exam-form").addEventListener("submit",mark);
+$("exam-retry").addEventListener("click",start);
+$("exam-curriculum").addEventListener("change",()=>{
+const isCBC=$("exam-curriculum").value==="CBC";
+$("exam-grade").value=isCBC?"Grade 7":"Form 1";
+});
+showHistory();
+})();
+</script>
+</section>
+
 </body>
 </html>
