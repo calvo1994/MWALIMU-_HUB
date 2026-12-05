@@ -2618,5 +2618,197 @@ render();
 </script>
 </section>
 
+<section id="elimuplex-learning-centre">
+<style>
+#elimuplex-learning-centre{
+font-family:Arial,sans-serif;
+background:#f2f6fc;
+color:#17345b;
+padding:22px;
+border-radius:15px;
+margin:20px 0
+}
+#elimuplex-learning-centre h2,
+#elimuplex-learning-centre h3{color:#0756a5}
+#elimuplex-learning-centre .ep-welcome{
+background:#0756a5;color:white;padding:22px;border-radius:13px
+}
+#elimuplex-learning-centre .ep-welcome h2{color:white}
+#elimuplex-learning-centre .ep-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:12px;margin:18px 0
+}
+#elimuplex-learning-centre .ep-card{
+background:white;border:1px solid #d7e2f0;
+padding:17px;border-radius:12px
+}
+#elimuplex-learning-centre button{
+background:#0756a5;color:white;border:0;
+padding:11px 15px;border-radius:8px;
+cursor:pointer;margin-top:8px
+}
+#elimuplex-learning-centre input,
+#elimuplex-learning-centre select{
+width:100%;box-sizing:border-box;padding:13px;
+border:1px solid #bbcce0;border-radius:8px
+}
+#elimuplex-learning-centre .ep-search-results{
+background:white;border-radius:10px;padding:12px;margin-top:12px
+}
+#elimuplex-learning-centre .ep-result{
+padding:12px;border-bottom:1px solid #e0e8f2
+}
+#elimuplex-learning-centre .ep-result button{margin-top:5px}
+</style>
+
+<div class="ep-welcome">
+<h2>Welcome to ELIMUPLEX Learning Centre</h2>
+<p>Learn Today. Lead Tomorrow.</p>
+<p>Choose your curriculum, level and learning materials.</p>
+</div>
+
+<h3>Select your curriculum</h3>
+<div class="ep-grid">
+<div class="ep-card">
+<h3>CBC Curriculum</h3>
+<p>Early Childhood, Primary, Junior and Senior School.</p>
+<button onclick="document.getElementById('ep-cbc').scrollIntoView({behavior:'smooth'})">Explore CBC</button>
+</div>
+<div class="ep-card">
+<h3>8-4-4 Curriculum</h3>
+<p>Primary Classes 1–8 and Secondary Forms 1–4.</p>
+<button onclick="document.getElementById('elimuplex-844').scrollIntoView({behavior:'smooth'})">Explore 8-4-4</button>
+</div>
+</div>
+
+<div id="ep-cbc">
+<h3>CBC Learning Levels</h3>
+<div class="ep-grid">
+<div class="ep-card">
+<h3>Early Childhood</h3>
+<p>Play Group, PP1 and PP2.</p>
+<button onclick="document.getElementById('materials').scrollIntoView({behavior:'smooth'})">Open materials</button>
+</div>
+<div class="ep-card">
+<h3>Primary School</h3>
+<p>Grades 1–3 and Grades 4–6.</p>
+<button onclick="document.getElementById('ep46').scrollIntoView({behavior:'smooth'})">Open Grades 4–6</button>
+<button onclick="document.getElementById('materials').scrollIntoView({behavior:'smooth'})">Open existing materials</button>
+</div>
+<div class="ep-card">
+<h3>Junior School</h3>
+<p>Grades 7–9.</p>
+<button onclick="document.getElementById('elimuplex-junior').scrollIntoView({behavior:'smooth'})">Open Grades 7–9</button>
+</div>
+<div class="ep-card">
+<h3>Senior School</h3>
+<p>Grades 10–12.</p>
+<button onclick="document.getElementById('elimuplex-senior').scrollIntoView({behavior:'smooth'})">Open Grades 10–12</button>
+</div>
+</div>
+</div>
+
+<h3>Search learning notes</h3>
+<p>Search lesson topics in the added learning packages.</p>
+<input id="ep-global-search" placeholder="Example: Mathematics, cells, fractions, history...">
+<div class="ep-search-results" id="ep-global-results">
+Enter a topic or subject to search.
+</div>
+
+<h3>Quick access</h3>
+<div class="ep-grid">
+<div class="ep-card">
+<h3>Revision and Questions</h3>
+<p>Practise using lesson revision questions and answers.</p>
+</div>
+<div class="ep-card">
+<h3>Teacher Centre</h3>
+<p>Access the existing teacher section of ELIMUPLEX.</p>
+<button onclick="document.getElementById('teachers').scrollIntoView({behavior:'smooth'})">Open Teacher Centre</button>
+</div>
+<div class="ep-card">
+<h3>Learner Dashboard</h3>
+<p>Access your existing learner dashboard.</p>
+<button onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Open Dashboard</button>
+</div>
+</div>
+
+<script>
+(()=>{
+const root=document.getElementById("elimuplex-learning-centre");
+const input=root.querySelector("#ep-global-search");
+const output=root.querySelector("#ep-global-results");
+
+const sections=[
+"ep46",
+"elimuplex-junior",
+"elimuplex-senior",
+"elimuplex-844"
+];
+
+function searchNotes(){
+const term=input.value.trim().toLowerCase();
+output.replaceChildren();
+
+if(!term){
+output.textContent="Enter a topic or subject to search.";
+return;
+}
+
+let matches=[];
+
+sections.forEach(id=>{
+const section=document.getElementById(id);
+if(!section)return;
+
+section.querySelectorAll("article").forEach(card=>{
+const text=card.innerText.toLowerCase();
+if(text.includes(term)){
+matches.push({card:card,section:section});
+}
+});
+});
+
+const count=document.createElement("p");
+count.textContent=matches.length+" matching lessons found.";
+output.appendChild(count);
+
+matches.slice(0,40).forEach(item=>{
+const result=document.createElement("div");
+result.className="ep-result";
+
+const heading=document.createElement("strong");
+heading.textContent=item.card.querySelector("h3")?.innerText||"Learning lesson";
+result.appendChild(heading);
+
+const button=document.createElement("button");
+button.textContent="Open lesson";
+button.addEventListener("click",()=>{
+item.section.scrollIntoView({behavior:"smooth"});
+item.card.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+result.appendChild(button);
+output.appendChild(result);
+});
+
+if(matches.length===0){
+const message=document.createElement("p");
+message.textContent="No matching lesson found in the added packages. Try another keyword.";
+output.appendChild(message);
+}
+}
+
+input.addEventListener("input",searchNotes);
+})();
+</script>
+</section>
+
+<button onclick="document.getElementById('elimuplex-learning-centre').scrollIntoView({behavior:'smooth'})"
+style="position:fixed;right:16px;bottom:18px;z-index:9999;background:#0756a5;color:white;border:0;border-radius:30px;padding:13px 17px;font-weight:bold;box-shadow:0 3px 12px #777">
+Learning Centre
+</button>
+
 </body>
 </html>
