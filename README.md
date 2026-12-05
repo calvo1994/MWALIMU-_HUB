@@ -1,6 +1,7 @@
 # MWALIMU-_HUB
-Kenyan CBC and 8-4-4 learning platform 
 <!DOCTYPE html>
+Kenyan CBC and 8-4-4 learning platform 
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
