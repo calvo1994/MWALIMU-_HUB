@@ -3193,5 +3193,170 @@ showHistory();
 })();
 </script>
 
+<section id="elimuplex-learner-exams" style="max-width:1100px;margin:25px auto;padding:24px;background:#f2f7ff;border-radius:18px;font-family:Arial,sans-serif;color:#17345f">
+  <h2 style="color:#0756a6">ELIMUPLEX – Learner Examination Portal</h2>
+  <p>Choose your class and subject, then attempt your examination.</p>
+
+  <div style="background:white;padding:18px;border-radius:12px">
+    <label>Curriculum</label>
+    <select id="epLcurr" style="width:100%;padding:11px;margin:7px 0">
+      <option>CBC</option><option>8-4-4</option>
+    </select>
+
+    <label>Grade / Class / Form</label>
+    <select id="epLgrade" style="width:100%;padding:11px;margin:7px 0">
+      <option>Play Group</option><option>PP1</option><option>PP2</option>
+      <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+      <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+      <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+      <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+      <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+      <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+      <option>Class 7</option><option>Class 8</option>
+      <option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>
+    </select>
+
+    <label>Subject</label>
+    <input id="epLsubject" placeholder="Enter subject exactly as saved by teacher" style="width:100%;box-sizing:border-box;padding:11px;margin:7px 0">
+
+    <button id="epLstart" style="background:#0756a6;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;margin-top:10px">Find Examination</button>
+    <p id="epLmessage" role="status"></p>
+  </div>
+
+  <div id="epLpaper" style="margin-top:18px"></div>
+  <div id="epLresult" style="margin-top:18px"></div>
+</section>
+
+<script>
+(function(){
+  const bankKey="elimuplexTeacherQuestionBank";
+  const el=id=>document.getElementById(id);
+  let paper=[],submitted=false;
+
+  function add(parent,tag,text){
+    const node=document.createElement(tag);
+    node.textContent=text;
+    parent.appendChild(node);
+    return node;
+  }
+
+  el("epLstart").addEventListener("click",()=>{
+    el("epLpaper").replaceChildren();
+    el("epLresult").replaceChildren();
+    submitted=false;
+
+    let bank=[];
+    try{bank=JSON.parse(localStorage.getItem(bankKey)||"[]");}
+    catch(e){bank=[];}
+
+    if(!Array.isArray(bank))bank=[];
+
+    const curriculum=el("epLcurr").value;
+    const grade=el("epLgrade").value;
+    const subject=el("epLsubject").value.trim().toLowerCase();
+
+    if(!subject){
+      el("epLmessage").textContent="Please enter your subject.";
+      return;
+    }
+
+    paper=bank.filter(q=>
+      q.curriculum===curriculum &&
+      q.grade===grade &&
+      (q.subject||"").trim().toLowerCase()===subject
+    );
+
+    if(!paper.length){
+      el("epLmessage").textContent="No examination found. Ask your teacher to add questions for this class and subject.";
+      return;
+    }
+
+    el("epLmessage").textContent=paper.length+" questions found.";
+    const area=el("epLpaper");
+    add(area,"h3","Your Examination");
+
+    paper.forEach((q,index)=>{
+      const card=document.createElement("div");
+      card.style.cssText="background:white;border:1px solid #d6e4f5;padding:16px;border-radius:12px;margin:12px 0";
+      add(card,"h4","Question "+(index+1)+" ("+q.marks+" marks)");
+      add(card,"p",q.question);
+
+      ["A","B","C","D"].forEach(letter=>{
+        const label=document.createElement("label");
+        label.style.cssText="display:block;padding:8px;cursor:pointer";
+        const radio=document.createElement("input");
+        radio.type="radio";
+        radio.name="epLanswer"+index;
+        radio.value=letter;
+        radio.style.marginRight="9px";
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(letter+". "+q.options[letter]));
+        card.appendChild(label);
+      });
+      area.appendChild(card);
+    });
+
+    const submit=document.createElement("button");
+    submit.textContent="Submit Examination";
+    submit.style.cssText="background:#087443;color:white;padding:13px 22px;border:0;border-radius:8px;cursor:pointer";
+    submit.addEventListener("click",markPaper);
+    area.appendChild(submit);
+  });
+
+  function markPaper(){
+    if(submitted)return;
+    if(!confirm("Are you ready to submit your examination?"))return;
+
+    submitted=true;
+    let score=0,total=0;
+    const result=el("epLresult");
+    result.replaceChildren();
+
+    paper.forEach((q,index)=>{
+      const chosen=document.querySelector('input[name="epLanswer'+index+'"]:checked');
+      const answer=chosen?chosen.value:"";
+      const correct=answer===q.answer;
+      const marks=Number(q.marks)||1;
+      total+=marks;
+      if(correct)score+=marks;
+
+      const card=document.createElement("div");
+      card.style.cssText="background:white;border:1px solid #d6e4f5;padding:14px;border-radius:10px;margin:10px 0";
+      add(card,"strong","Question "+(index+1));
+      add(card,"p",correct?"Correct answer!":"Incorrect or unanswered.");
+      add(card,"p","Your answer: "+(answer||"Not answered"));
+      add(card,"p","Correct answer: "+q.answer+" – "+q.options[q.answer]);
+      add(card,"p","Marks awarded: "+(correct?marks:0)+" / "+marks);
+      result.appendChild(card);
+    });
+
+    const percent=total?Math.round(score/total*100):0;
+    const summary=document.createElement("div");
+    summary.style.cssText="background:#e1efff;padding:18px;border-radius:12px;margin-bottom:15px";
+    add(summary,"h2","Your Examination Results");
+    add(summary,"h3","Score: "+score+" / "+total);
+    add(summary,"h3","Percentage: "+percent+"%");
+    add(summary,"p",percent>=80?"Excellent work!":percent>=50?"Good effort. Keep practising.":"Keep studying and try again.");
+    result.prepend(summary);
+
+    try{
+      const key="elimuplexLearnerResults";
+      let history=JSON.parse(localStorage.getItem(key)||"[]");
+      if(!Array.isArray(history))history=[];
+      history.unshift({
+        date:new Date().toLocaleString(),
+        curriculum:el("epLcurr").value,
+        grade:el("epLgrade").value,
+        subject:el("epLsubject").value.trim(),
+        score,total,percentage:percent
+      });
+      localStorage.setItem(key,JSON.stringify(history.slice(0,50)));
+    }catch(e){}
+    el("epLmessage").textContent="Examination submitted. Review your answers below.";
+    el("epLpaper").replaceChildren();
+  }
+})();
+</script>
+
 </body>
 </html>
