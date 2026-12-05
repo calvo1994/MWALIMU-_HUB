@@ -598,5 +598,450 @@ renderMaterials();
 renderQuiz();
 </script>
 
+<section id="elimuplex-notes">
+  <style>
+    #elimuplex-notes {
+      font-family: Arial, sans-serif;
+      padding: 22px;
+      color: #17345b;
+      background: #f3f7fc;
+      border-radius: 14px;
+    }
+    #elimuplex-notes h2 { color: #0756a5; }
+    #elimuplex-notes .notes-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 10px;
+      margin: 15px 0;
+    }
+    #elimuplex-notes select,
+    #elimuplex-notes input {
+      padding: 12px;
+      border: 1px solid #b9cce2;
+      border-radius: 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    #elimuplex-notes .note-card {
+      background: white;
+      padding: 18px;
+      margin: 12px 0;
+      border-radius: 12px;
+      border-left: 5px solid #0874ce;
+      box-shadow: 0 2px 8px #17345b12;
+    }
+    #elimuplex-notes .note-card h3 { color: #0756a5; }
+    #elimuplex-notes .note-card h4 { margin-bottom: 5px; }
+    #elimuplex-notes .note-card li { margin: 6px 0; }
+    #elimuplex-notes .tag {
+      display: inline-block;
+      background: #e4f1ff;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin: 3px;
+    }
+    #elimuplex-notes button {
+      background: #0756a5;
+      color: white;
+      border: 0;
+      padding: 10px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    #elimuplex-notes .answer {
+      display: none;
+      background: #edf6ff;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+    }
+  </style>
+
+  <h2>ELIMUPLEX Learning Notes</h2>
+  <p>Learning materials for Play Group, PP1 and PP2.</p>
+
+  <div class="notes-controls">
+    <select id="ep-grade">
+      <option value="all">All levels</option>
+      <option value="Play Group">Play Group</option>
+      <option value="PP1">PP1</option>
+      <option value="PP2">PP2</option>
+    </select>
+
+    <select id="ep-area">
+      <option value="all">All learning areas</option>
+      <option value="Language Activities">Language Activities</option>
+      <option value="Mathematical Activities">Mathematical Activities</option>
+      <option value="Environmental Activities">Environmental Activities</option>
+      <option value="Creative Activities">Creative Activities</option>
+      <option value="Religious Education">Religious Education</option>
+    </select>
+
+    <input id="ep-search" type="search"
+      placeholder="Search notes or topics...">
+  </div>
+
+  <div id="ep-results"></div>
+
+  <script>
+  (() => {
+    const notes = [
+      {
+        grade:"Play Group",
+        area:"Language Activities",
+        topic:"Listening and Speaking",
+        objectives:"Develop listening skills and communicate using simple words.",
+        content:[
+          "Listening means paying attention when another person speaks.",
+          "Speaking means using words to communicate ideas and needs.",
+          "Children learn language through songs, stories, games and conversation.",
+          "Use polite words such as please, thank you and excuse me."
+        ],
+        examples:["Good morning.","My name is Akinyi.","Please give me water."],
+        activity:"Ask learners to introduce themselves and name familiar objects.",
+        questions:["What do we use to speak?","Mention one polite word."],
+        answers:["The mouth.","Please, thank you or excuse me."]
+      },
+      {
+        grade:"Play Group",
+        area:"Mathematical Activities",
+        topic:"Sorting and Matching",
+        objectives:"Recognise similarities and differences between objects.",
+        content:[
+          "Sorting means putting objects into groups according to their features.",
+          "Objects can be sorted by colour, shape, size or type.",
+          "Matching means finding objects that are alike or belong together."
+        ],
+        examples:["Group red objects together.","Match two similar cups.","Separate big and small balls."],
+        activity:"Give learners bottle tops of different colours and ask them to sort them.",
+        questions:["What does sorting mean?","Name one feature used when sorting."],
+        answers:["Putting objects into groups.","Colour, shape or size."]
+      },
+      {
+        grade:"Play Group",
+        area:"Environmental Activities",
+        topic:"My Body",
+        objectives:"Identify basic body parts and their functions.",
+        content:[
+          "The body has different parts that help us perform daily activities.",
+          "Eyes help us to see.",
+          "Ears help us to hear.",
+          "The nose helps us to smell.",
+          "The tongue helps us to taste.",
+          "Hands help us to hold objects."
+        ],
+        examples:["We use our legs to walk.","We use our teeth to chew food."],
+        activity:"Let learners point to and name different parts of their bodies.",
+        questions:["Which body part helps us to see?","Which body part helps us to hear?"],
+        answers:["Eyes.","Ears."]
+      },
+      {
+        grade:"Play Group",
+        area:"Creative Activities",
+        topic:"Drawing and Colouring",
+        objectives:"Develop creativity and hand coordination.",
+        content:[
+          "Drawing is making pictures using lines and shapes.",
+          "Colouring means adding colour to pictures.",
+          "Common colours include red, blue, yellow and green.",
+          "Learners should be encouraged to express their ideas through art."
+        ],
+        examples:["Draw a house.","Colour a tree green.","Draw a round ball."],
+        activity:"Provide paper and crayons for free drawing and colouring.",
+        questions:["Name two colours.","What do we use to colour pictures?"],
+        answers:["Any two: red, blue, yellow or green.","Crayons or colouring pencils."]
+      },
+      {
+        grade:"Play Group",
+        area:"Religious Education",
+        topic:"God's Creation",
+        objectives:"Appreciate the world and living things.",
+        content:[
+          "Religious education teaches children about God and good behaviour.",
+          "In Christian teaching, God is the creator of the world.",
+          "The world has people, animals, plants, water and land.",
+          "Children should show care and kindness to other people and living things."
+        ],
+        examples:["Care for plants.","Be kind to friends.","Avoid harming animals."],
+        activity:"Ask learners to name things they see in nature.",
+        questions:["Name one thing found in nature.","How can we care for plants?"],
+        answers:["Animals, plants, water or land.","By watering them and avoiding damage."]
+      },
+
+      {
+        grade:"PP1",
+        area:"Language Activities",
+        topic:"Alphabet Recognition",
+        objectives:"Recognise letters and develop early reading skills.",
+        content:[
+          "The alphabet consists of 26 letters in English.",
+          "Letters have uppercase and lowercase forms.",
+          "Vowels are a, e, i, o and u.",
+          "Other letters are called consonants.",
+          "Learners develop letter recognition through songs, pictures and games."
+        ],
+        examples:["A a – apple","B b – ball","C c – cat","D d – dog"],
+        activity:"Show learners letter cards and ask them to identify the letters.",
+        questions:["How many letters are in the English alphabet?","Name the five vowels."],
+        answers:["26 letters.","A, E, I, O and U."]
+      },
+      {
+        grade:"PP1",
+        area:"Mathematical Activities",
+        topic:"Counting Numbers",
+        objectives:"Count objects and recognise numbers.",
+        content:[
+          "Counting helps us know how many objects are in a group.",
+          "Numbers can be represented using objects, fingers and number symbols.",
+          "Learners practise counting in the correct order.",
+          "One-to-one correspondence means matching one number word to one object."
+        ],
+        examples:["One ball.","Two cups.","Three books.","Four pencils.","Five stones."],
+        activity:"Count five objects using bottle tops or stones.",
+        questions:["What number comes after 3?","Count from 1 to 5."],
+        answers:["4.","1, 2, 3, 4, 5."]
+      },
+      {
+        grade:"PP1",
+        area:"Environmental Activities",
+        topic:"Personal Hygiene",
+        objectives:"Practise cleanliness and healthy habits.",
+        content:[
+          "Personal hygiene means keeping our bodies clean.",
+          "We should wash our hands with clean water and soap.",
+          "We should brush our teeth regularly.",
+          "We should bathe and wear clean clothes.",
+          "Clean surroundings help prevent the spread of diseases."
+        ],
+        examples:["Wash hands before eating.","Brush teeth in the morning and before sleeping.","Keep fingernails clean."],
+        activity:"Demonstrate proper handwashing using water and soap.",
+        questions:["Why should we wash our hands?","Name one item used to clean our teeth."],
+        answers:["To remove dirt and germs and reduce illness.","A toothbrush."]
+      },
+      {
+        grade:"PP1",
+        area:"Creative Activities",
+        topic:"Drawing Basic Shapes",
+        objectives:"Identify and create simple shapes.",
+        content:[
+          "Shapes are forms that we can identify around us.",
+          "A circle is round.",
+          "A square has four equal sides.",
+          "A triangle has three sides.",
+          "A rectangle has four sides, with opposite sides equal."
+        ],
+        examples:["Clock – circle.","Window – rectangle.","Some road signs – triangle."],
+        activity:"Draw a circle, square, triangle and rectangle.",
+        questions:["How many sides does a triangle have?","Which shape is round?"],
+        answers:["Three.","A circle."]
+      },
+      {
+        grade:"PP1",
+        area:"Religious Education",
+        topic:"Kindness and Sharing",
+        objectives:"Develop positive relationships and moral values.",
+        content:[
+          "Kindness means treating other people with care and respect.",
+          "Sharing means allowing others to use or enjoy something with us.",
+          "Children should help one another and avoid fighting.",
+          "In Christian teaching, Jesus taught people to love one another."
+        ],
+        examples:["Share learning materials.","Help a friend who has fallen.","Speak politely."],
+        activity:"Role-play sharing toys and helping a friend.",
+        questions:["What is kindness?","Mention one way of helping a friend."],
+        answers:["Treating others with care and respect.","Sharing, helping or comforting them."]
+      },
+
+      {
+        grade:"PP2",
+        area:"Language Activities",
+        topic:"Word Building and Early Reading",
+        objectives:"Build simple words and develop early reading confidence.",
+        content:[
+          "A word is made up of one or more letters.",
+          "Some simple words can be formed by joining letter sounds.",
+          "Learners can practise recognising familiar words.",
+          "Pictures help children understand the meaning of words.",
+          "Reading should be practised through simple stories and conversations."
+        ],
+        examples:["c-a-t = cat","b-a-g = bag","s-u-n = sun","p-e-n = pen"],
+        activity:"Use letter cards to build simple three-letter words.",
+        questions:["Build a word using c-a-t.","What is a word?"],
+        answers:["Cat.","A group of letters that has meaning."]
+      },
+      {
+        grade:"PP2",
+        area:"Mathematical Activities",
+        topic:"Addition Using Objects",
+        objectives:"Understand simple addition through practical activities.",
+        content:[
+          "Addition means putting quantities together.",
+          "The plus sign (+) is used to show addition.",
+          "The equals sign (=) shows that two quantities have the same value.",
+          "Learners can add using stones, sticks, bottle tops or fingers."
+        ],
+        examples:["1 + 1 = 2","2 + 1 = 3","3 + 2 = 5"],
+        activity:"Give learners three stones and two more stones. Ask them to count the total.",
+        questions:["What is 2 + 1?","What is 3 + 2?"],
+        answers:["3.","5."]
+      },
+      {
+        grade:"PP2",
+        area:"Environmental Activities",
+        topic:"Plants and Their Needs",
+        objectives:"Identify basic plant parts and explain what plants need to grow.",
+        content:[
+          "Plants are living things.",
+          "Common parts of a plant include roots, stems, leaves and flowers.",
+          "Roots absorb water and help hold the plant in the soil.",
+          "The stem supports the plant.",
+          "Leaves help the plant make food.",
+          "Plants need water, air, sunlight and suitable soil to grow."
+        ],
+        examples:["Beans","Maize","Grass","Mango tree"],
+        activity:"Plant a bean seed in soil and observe its growth.",
+        questions:["Name two parts of a plant.","What do plants need to grow?"],
+        answers:["Any two: roots, stem, leaves or flowers.","Water, air, sunlight and suitable soil."]
+      },
+      {
+        grade:"PP2",
+        area:"Creative Activities",
+        topic:"Paper Folding and Modelling",
+        objectives:"Develop creativity and coordination through making objects.",
+        content:[
+          "Paper folding involves bending paper into different shapes.",
+          "Modelling involves making objects using materials such as clay.",
+          "Creative activities help learners develop imagination and hand coordination.",
+          "Learners should use materials safely and keep their work area clean."
+        ],
+        examples:["Fold paper into a boat.","Make a ball using clay.","Create simple shapes using paper."],
+        activity:"Guide learners to fold paper into a simple shape.",
+        questions:["What is paper folding?","Name one material used for modelling."],
+        answers:["Bending paper to make shapes or objects.","Clay."]
+      },
+      {
+        grade:"PP2",
+        area:"Religious Education",
+        topic:"Honesty and Responsibility",
+        objectives:"Practise honesty, responsibility and respect.",
+        content:[
+          "Honesty means telling the truth and avoiding cheating.",
+          "Responsibility means doing what we are expected to do.",
+          "Children should take care of their belongings and learning materials.",
+          "In Christian teaching, honesty and love are important values."
+        ],
+        examples:["Return something that does not belong to you.","Tell the truth.","Keep the classroom clean."],
+        activity:"Discuss a story about a child who finds and returns a lost pencil.",
+        questions:["What is honesty?","Mention one responsibility at school."],
+        answers:["Telling the truth.","Keeping the classroom clean or caring for learning materials."]
+      }
+    ];
+
+    const results = document.getElementById("ep-results");
+
+    function renderNotes() {
+      const grade = document.getElementById("ep-grade").value;
+      const area = document.getElementById("ep-area").value;
+      const search = document.getElementById("ep-search").value.toLowerCase();
+
+      const filtered = notes.filter(n =>
+        (grade === "all" || n.grade === grade) &&
+        (area === "all" || n.area === area) &&
+        (n.topic + " " + n.content.join(" ") + " " + n.area)
+          .toLowerCase().includes(search)
+      );
+
+      results.innerHTML = "";
+
+      if (!filtered.length) {
+        results.innerHTML = "<p>No matching notes found. Try another search.</p>";
+        return;
+      }
+
+      filtered.forEach((n, index) => {
+        const card = document.createElement("article");
+        card.className = "note-card";
+
+        const title = document.createElement("h3");
+        title.textContent = n.topic;
+        card.appendChild(title);
+
+        const tags = document.createElement("p");
+        tags.innerHTML = '<span class="tag"></span><span class="tag"></span>';
+        tags.children[0].textContent = n.grade;
+        tags.children[1].textContent = n.area;
+        card.appendChild(tags);
+
+        const objective = document.createElement("p");
+        objective.innerHTML = "<strong>Learning objectives:</strong> ";
+        objective.append(document.createTextNode(n.objectives));
+        card.appendChild(objective);
+
+        const heading = document.createElement("h4");
+        heading.textContent = "Detailed notes";
+        card.appendChild(heading);
+
+        const list = document.createElement("ul");
+        n.content.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          list.appendChild(li);
+        });
+        card.appendChild(list);
+
+        const examples = document.createElement("p");
+        examples.innerHTML = "<strong>Examples:</strong> ";
+        examples.append(document.createTextNode(n.examples.join(" | ")));
+        card.appendChild(examples);
+
+        const activity = document.createElement("p");
+        activity.innerHTML = "<strong>Learning activity:</strong> ";
+        activity.append(document.createTextNode(n.activity));
+        card.appendChild(activity);
+
+        const qHeading = document.createElement("h4");
+        qHeading.textContent = "Revision questions";
+        card.appendChild(qHeading);
+
+        n.questions.forEach((q, i) => {
+          const p = document.createElement("p");
+          p.textContent = (i + 1) + ". " + q;
+          card.appendChild(p);
+        });
+
+        const button = document.createElement("button");
+        button.textContent = "Show answers";
+        const answer = document.createElement("div");
+        answer.className = "answer";
+
+        n.answers.forEach((a, i) => {
+          const p = document.createElement("p");
+          p.textContent = (i + 1) + ". " + a;
+          answer.appendChild(p);
+        });
+
+        button.addEventListener("click", () => {
+          const open = answer.style.display === "block";
+          answer.style.display = open ? "none" : "block";
+          button.textContent = open ? "Show answers" : "Hide answers";
+        });
+
+        card.appendChild(button);
+        card.appendChild(answer);
+        results.appendChild(card);
+      });
+    }
+
+    document.getElementById("ep-grade").addEventListener("change", renderNotes);
+    document.getElementById("ep-area").addEventListener("change", renderNotes);
+    document.getElementById("ep-search").addEventListener("input", renderNotes);
+
+    renderNotes();
+  })();
+  </script>
+</section>
+
 </body>
 </html>
