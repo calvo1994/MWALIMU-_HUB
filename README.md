@@ -3581,5 +3581,228 @@ showHistory();
 })();
 </script>
 
+<section id="elimuplex-admin" style="max-width:1150px;margin:25px auto;padding:24px;background:#f2f7ff;border-radius:18px;font-family:Arial,sans-serif;color:#17345f">
+  <h2 style="color:#0756a6">ELIMUPLEX – School Administrator Dashboard</h2>
+  <p>Manage your school's basic records and monitor examination performance.</p>
+
+  <div style="background:white;padding:18px;border-radius:12px;margin-bottom:18px">
+    <h3>School information</h3>
+    <input id="epaSchool" placeholder="School name" style="width:100%;box-sizing:border-box;padding:11px;margin:6px 0">
+    <input id="epaCode" placeholder="School code (optional)" style="width:100%;box-sizing:border-box;padding:11px;margin:6px 0">
+    <input id="epaCounty" placeholder="County" style="width:100%;box-sizing:border-box;padding:11px;margin:6px 0">
+    <button id="epaSaveSchool" style="background:#0756a6;color:white;padding:11px 18px;border:0;border-radius:7px">Save school details</button>
+    <p id="epaSchoolMessage" role="status"></p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:18px">
+    <div style="background:white;padding:17px;border-radius:12px"><small>Teachers</small><h2 id="epaTeacherCount">0</h2></div>
+    <div style="background:white;padding:17px;border-radius:12px"><small>Learners</small><h2 id="epaLearnerCount">0</h2></div>
+    <div style="background:white;padding:17px;border-radius:12px"><small>Exam attempts</small><h2 id="epaExamCount">0</h2></div>
+    <div style="background:white;padding:17px;border-radius:12px"><small>Average score</small><h2 id="epaAverage">0%</h2></div>
+  </div>
+
+  <div style="background:white;padding:18px;border-radius:12px;margin-bottom:18px">
+    <h3>Register a teacher</h3>
+    <input id="epaTeacherName" placeholder="Teacher's full name" style="width:100%;box-sizing:border-box;padding:10px;margin:6px 0">
+    <input id="epaTeacherTsc" placeholder="TSC number (optional)" style="width:100%;box-sizing:border-box;padding:10px;margin:6px 0">
+    <input id="epaTeacherSubject" placeholder="Teaching subjects" style="width:100%;box-sizing:border-box;padding:10px;margin:6px 0">
+    <button id="epaAddTeacher" style="background:#0756a6;color:white;padding:11px 18px;border:0;border-radius:7px">Add teacher</button>
+    <div id="epaTeacherList"></div>
+  </div>
+
+  <div style="background:white;padding:18px;border-radius:12px;margin-bottom:18px">
+    <h3>Register a learner</h3>
+    <input id="epaLearnerName" placeholder="Learner's full name" style="width:100%;box-sizing:border-box;padding:10px;margin:6px 0">
+    <input id="epaAdmission" placeholder="Admission number" style="width:100%;box-sizing:border-box;padding:10px;margin:6px 0">
+    <select id="epaLearnerGrade" style="width:100%;padding:11px;margin:6px 0">
+      <option>Play Group</option><option>PP1</option><option>PP2</option>
+      <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+      <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+      <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+      <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+      <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+      <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+      <option>Class 7</option><option>Class 8</option>
+      <option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>
+    </select>
+    <button id="epaAddLearner" style="background:#0756a6;color:white;padding:11px 18px;border:0;border-radius:7px">Register learner</button>
+    <div id="epaLearnerList"></div>
+  </div>
+
+  <div style="background:white;padding:18px;border-radius:12px">
+    <h3>Examination performance records</h3>
+    <button id="epaRefresh" style="background:#0756a6;color:white;padding:10px 16px;border:0;border-radius:7px">Refresh records</button>
+    <button id="epaExport" style="background:#087443;color:white;padding:10px 16px;border:0;border-radius:7px">Download results CSV</button>
+    <div id="epaResults" style="overflow-x:auto;margin-top:15px"></div>
+  </div>
+  <p style="font-size:12px;color:#64748b">Demonstration dashboard: records are stored in this browser only. Do not enter sensitive personal information into this demo.</p>
+</section>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const keys={
+    school:"elimuplexSchoolDetails",
+    teachers:"elimuplexTeachers",
+    learners:"elimuplexLearners",
+    results:"elimuplexLearnerResults"
+  };
+  function read(key){
+    try{
+      const value=JSON.parse(localStorage.getItem(key)||"[]");
+      return Array.isArray(value)?value:[];
+    }catch(e){return [];}
+  }
+  function write(key,value){
+    localStorage.setItem(key,JSON.stringify(value));
+  }
+  function safe(tag,value,parent){
+    const node=document.createElement(tag);
+    node.textContent=value;
+    parent.appendChild(node);
+    return node;
+  }
+  function button(parent,label,action){
+    const b=safe("button",label,parent);
+    b.style.cssText="padding:7px 11px;margin:5px;border:0;border-radius:6px;background:#b42318;color:white;cursor:pointer";
+    b.addEventListener("click",action);
+    return b;
+  }
+  function loadSchool(){
+    let s={};
+    try{s=JSON.parse(localStorage.getItem(keys.school)||"{}")||{};}catch(e){}
+    $("epaSchool").value=s.name||"";
+    $("epaCode").value=s.code||"";
+    $("epaCounty").value=s.county||"";
+  }
+  function render(){
+    const teachers=read(keys.teachers);
+    const learners=read(keys.learners);
+    const results=read(keys.results);
+    $("epaTeacherCount").textContent=teachers.length;
+    $("epaLearnerCount").textContent=learners.length;
+    $("epaExamCount").textContent=results.length;
+    const average=results.length?
+      Math.round(results.reduce((sum,r)=>sum+Number(r.percentage||0),0)/results.length):0;
+    $("epaAverage").textContent=average+"%";
+
+    const tl=$("epaTeacherList");
+    tl.replaceChildren();
+    teachers.forEach(t=>{
+      const row=document.createElement("div");
+      row.style.cssText="padding:9px;border-bottom:1px solid #ddd";
+      safe("span",t.name+" – "+t.subject,row);
+      button(row,"Delete",()=>{
+        if(confirm("Delete this teacher record?")){
+          write(keys.teachers,teachers.filter(x=>x.id!==t.id));render();
+        }
+      });
+      tl.appendChild(row);
+    });
+
+    const ll=$("epaLearnerList");
+    ll.replaceChildren();
+    learners.forEach(l=>{
+      const row=document.createElement("div");
+      row.style.cssText="padding:9px;border-bottom:1px solid #ddd";
+      safe("span",l.name+" – "+l.grade+" – "+l.admission,row);
+      button(row,"Delete",()=>{
+        if(confirm("Delete this learner record?")){
+          write(keys.learners,learners.filter(x=>x.id!==l.id));render();
+        }
+      });
+      ll.appendChild(row);
+    });
+
+    const area=$("epaResults");
+    area.replaceChildren();
+    const table=document.createElement("table");
+    table.style.cssText="width:100%;border-collapse:collapse;text-align:left";
+    const head=document.createElement("tr");
+    ["Date","Curriculum","Grade","Subject","Score","Percentage"].forEach(x=>{
+      const th=safe("th",x,head);
+      th.style.cssText="padding:9px;border-bottom:2px solid #0756a6";
+    });
+    table.appendChild(head);
+    results.forEach(r=>{
+      const tr=document.createElement("tr");
+      [r.date,r.curriculum,r.grade,r.subject,r.score+"/"+r.total,r.percentage+"%"].forEach(x=>{
+        const td=safe("td",String(x??""),tr);
+        td.style.cssText="padding:9px;border-bottom:1px solid #ddd";
+      });
+      table.appendChild(tr);
+    });
+    area.appendChild(table);
+    if(!results.length)safe("p","No examination attempts have been recorded in this browser.",area);
+  }
+
+  $("epaSaveSchool").addEventListener("click",()=>{
+    try{
+      write(keys.school,{
+        name:$("epaSchool").value.trim(),
+        code:$("epaCode").value.trim(),
+        county:$("epaCounty").value.trim()
+      });
+      $("epaSchoolMessage").textContent="School details saved.";
+    }catch(e){$("epaSchoolMessage").textContent="Unable to save details.";}
+  });
+
+  $("epaAddTeacher").addEventListener("click",()=>{
+    const name=$("epaTeacherName").value.trim();
+    const subject=$("epaTeacherSubject").value.trim();
+    if(!name||!subject){alert("Enter the teacher's name and subjects.");return;}
+    const records=read(keys.teachers);
+    records.push({
+      id:Date.now().toString()+Math.random(),
+      name,subject,tsc:$("epaTeacherTsc").value.trim()
+    });
+    try{
+      write(keys.teachers,records);
+      $("epaTeacherName").value="";
+      $("epaTeacherSubject").value="";
+      $("epaTeacherTsc").value="";
+      render();
+    }catch(e){alert("Unable to save teacher record.");}
+  });
+
+  $("epaAddLearner").addEventListener("click",()=>{
+    const name=$("epaLearnerName").value.trim();
+    const admission=$("epaAdmission").value.trim();
+    if(!name||!admission){alert("Enter the learner's name and admission number.");return;}
+    const records=read(keys.learners);
+    if(records.some(x=>x.admission.toLowerCase()===admission.toLowerCase())){
+      alert("That admission number already exists.");return;
+    }
+    records.push({
+      id:Date.now().toString()+Math.random(),
+      name,admission,grade:$("epaLearnerGrade").value
+    });
+    try{
+      write(keys.learners,records);
+      $("epaLearnerName").value="";
+      $("epaAdmission").value="";
+      render();
+    }catch(e){alert("Unable to save learner record.");}
+  });
+
+  $("epaRefresh").addEventListener("click",render);
+  $("epaExport").addEventListener("click",()=>{
+    const results=read(keys.results);
+    if(!results.length){alert("There are no results to export.");return;}
+    const fields=["date","curriculum","grade","subject","score","total","percentage"];
+    const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+    const csv=[fields.join(","),...results.map(r=>fields.map(f=>quote(r[f])).join(","))].join("\r\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;a.download="elimuplex-examination-results.csv";
+    a.click();URL.revokeObjectURL(url);
+  });
+
+  loadSchool();
+  render();
+})();
+</script>
+
 </body>
 </html>
