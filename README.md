@@ -237,6 +237,63 @@ function checkAnswer(answer) {
 </section>
 
 
+<section id="pretech-assessment" style="padding:20px;background:#fff;border-radius:12px;margin:20px 0;">
+<h2>Grade 7 Pre-Technical Studies Assessment</h2>
+<p>Answer all 10 questions and check your score.</p>
+
+<form id="pretech-quiz">
+<div id="quiz-questions"></div>
+<button type="button" onclick="markPretechQuiz()" style="padding:12px;background:#14532d;color:white;border:0;border-radius:8px;">Submit Answers</button>
+</form>
+<h3 id="pretech-score"></h3>
+
+<script>
+const pretechQuestions = [
+["What is Pre-Technical Studies mainly concerned with?",["Practical skills","Singing","Dancing"],0],
+["Which tool drives nails?",["Ruler","Hammer","Saw"],1],
+["Which material is commonly used to make furniture?",["Wood","Water","Smoke"],0],
+["What is the purpose of safety clothing?",["Decoration","Protection","Entertainment"],1],
+["Which tool measures length?",["Ruler","Hammer","Pliers"],0],
+["Which material is transparent?",["Wood","Glass","Cloth"],1],
+["What is technical drawing used for?",["Communicating designs","Cooking food","Playing games"],0],
+["What should you do after an accident?",["Hide it","Report it","Ignore it"],1],
+["Which tool is used for cutting wood?",["Saw","Screwdriver","Ruler"],0],
+["What is innovation?",["Creating new ideas","Copying without thinking","Wasting materials"],0]
+];
+
+const quizArea = document.getElementById("quiz-questions");
+pretechQuestions.forEach((q,i)=>{
+ const div=document.createElement("div");
+ div.style.marginBottom="18px";
+ const title=document.createElement("p");
+ title.textContent=(i+1)+". "+q[0];
+ div.appendChild(title);
+ q[1].forEach((option,j)=>{
+  const label=document.createElement("label");
+  label.style.display="block";
+  const radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="pretech"+i;
+  radio.value=j;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(" "+option));
+  div.appendChild(label);
+ });
+ quizArea.appendChild(div);
+});
+
+function markPretechQuiz(){
+ let score=0;
+ pretechQuestions.forEach((q,i)=>{
+  const selected=document.querySelector('input[name="pretech'+i+'"]:checked');
+  if(selected && Number(selected.value)===q[2]) score++;
+ });
+ document.getElementById("pretech-score").textContent=
+ "Your score: "+score+"/10 ("+(score*10)+"%)";
+}
+</script>
+</section>
+
 
 </body>
 
