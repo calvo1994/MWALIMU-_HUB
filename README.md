@@ -400,6 +400,163 @@ function openStudentDashboard(){
 <li>Explain why tools should be maintained.</li>
 </ol>
 </section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b63">
+<title>MWALIMU HUB | Kenyan Learning Resources</title>
+<style>
+:root{--navy:#123b63;--blue:#1769aa;--gold:#f4b942;--bg:#f3f6fa;--ink:#182536;--muted:#64748b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#102f50,#1769aa);color:white;padding:25px 16px}
+.wrap{max-width:1100px;margin:auto;padding:0 15px}
+.brand{display:flex;align-items:center;gap:12px}.logo{background:var(--gold);color:#102f50;font-weight:900;border-radius:12px;padding:10px 12px;font-size:22px}
+h1{font-size:clamp(25px,5vw,38px);margin:0}header p{margin:7px 0 0;color:#e4effa}
+nav{background:#0d2741;color:#fff;padding:10px 0}nav .wrap{display:flex;gap:9px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+nav button{background:#244765}button:hover{filter:brightness(1.1)}button.active{background:var(--gold);color:#172b40}
+main{padding:20px 0 45px}.panel,.card,.lesson{background:white;border-radius:13px;padding:17px;box-shadow:0 2px 9px #102f5010;margin-bottom:15px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+select,input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:white;font-size:16px}
+h2{color:var(--navy);margin:0 0 10px}h3{color:var(--navy);margin:0 0 7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{margin:0;border:1px solid #e5edf5}.card p{color:var(--muted);margin:5px 0 12px}
+.tag{display:inline-block;background:#e8f2fc;color:#14558a;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:700;margin:2px}
+.lesson{border-left:5px solid var(--gold)}.lesson h3{margin-bottom:8px}.lesson ul{padding-left:22px}
+.muted{color:var(--muted)}.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.secondary{background:#e7eef6;color:#173b5c}.notice{background:#fff7df;border-left:4px solid var(--gold);padding:12px;border-radius:8px;margin:12px 0}
+footer{text-align:center;background:#102f50;color:#dbeafe;padding:20px}
+small{color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted)}
+@media print{header,nav,.controls,.actions,footer,.no-print{display:none!important}body{background:white}.panel,.lesson{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">MH</div><div><h1>MWALIMU HUB</h1><p>Kenyan CBC and 8-4-4 learning resources</p></div></div>
+  <p>Learn • Revise • Practise • Succeed</p>
+</div></header>
+<nav><div class="wrap">
+  <button class="active" data-view="learn">Learning materials</button>
+  <button data-view="revision">Revision questions</button>
+  <button data-view="about">About the hub</button>
+</div></nav>
+<main class="wrap">
+<section id="learnView">
+  <div class="panel">
+    <h2>Find learning materials</h2>
+    <div class="controls">
+      <div><label for="curriculum">Curriculum</label><select id="curriculum"><option value="CBC">CBC – Competency Based Curriculum</option><option value="844">8-4-4 Curriculum</option></select></div>
+      <div><label for="level">Grade / Class</label><select id="level"></select></div>
+      <div><label for="subject">Learning area / Subject</label><select id="subject"></select></div>
+      <div><label for="search">Search notes</label><input id="search" type="search" placeholder="e.g. safety, fractions, environment"></div>
+    </div>
+  </div>
+  <div id="subjectCards" class="grid"></div>
+  <div id="lessonArea"></div>
+</section>
+<section id="revisionView" class="hidden">
+  <div class="panel"><h2>Revision questions</h2><p class="muted">Choose a level and subject to practise. Answers are provided for self-checking.</p>
+    <div class="controls">
+      <div><label for="qLevel">Grade / Class</label><select id="qLevel"></select></div>
+      <div><label for="qSubject">Learning area / Subject</label><select id="qSubject"></select></div>
+    </div>
+  </div>
+  <div id="questionArea"></div>
+</section>
+<section id="aboutView" class="hidden">
+ <div class="panel"><h2>About MWALIMU HUB</h2>
+ <p>MWALIMU HUB is a learning-resource portal designed to help Kenyan learners, teachers and parents find notes and practise questions in one place.</p>
+ <div class="notice"><b>Curriculum note:</b> Learning areas and subject names can differ by grade, pathway and curriculum revision. Teachers should confirm coverage against the current KICD curriculum designs and school scheme of work.</div>
+ <p><b>Current version:</b> This is a starter resource library. It contains introductory notes and sample revision questions across the listed learning areas. It is not yet a complete textbook or an official KICD publication.</p>
+ </div>
+</section>
+</main>
+<footer>MWALIMU HUB • Supporting learning across Kenya</footer>
+<script>
+const juniorSubjects = [
+"English","Kiswahili","Mathematics","Integrated Science","Health Education",
+"Pre-Technical Studies","Social Studies","Christian Religious Education",
+"Islamic Religious Education","Hindu Religious Education","Agriculture",
+"Creative Arts","Sports and Physical Education","Life Skills Education",
+"Computer Science","Business Studies"
+];
+const primarySubjects = ["English","Kiswahili","Mathematics","Science and Technology","Social Studies","Religious Education","Agriculture","Creative Arts","Physical and Health Education"];
+const secondarySubjects = ["English","Kiswahili","Mathematics","Biology","Chemistry","Physics","History and Government","Geography","Christian Religious Education","Islamic Religious Education","Business Studies","Agriculture","Computer Studies","Home Science","Art and Design","French"];
+const notes = {
+"English":{title:"Communication and language skills",points:["Language is used to communicate ideas, feelings, information and instructions.","The four main language skills are listening, speaking, reading and writing.","A sentence normally expresses a complete thought and begins with a capital letter.","A paragraph develops one main idea using related supporting sentences."],example:"Example: A clear paragraph has a topic sentence, supporting details and a concluding sentence.",questions:[["Name two language skills.","Listening and speaking. (Reading and writing are also correct.)"],["What is a paragraph?","A group of related sentences that develops one main idea."]]},
+"Kiswahili":{title:"Mawasiliano na matumizi ya lugha",points:["Mawasiliano ni njia ya kupashana habari, mawazo na hisia.","Stadi kuu za lugha ni kusikiliza, kuzungumza, kusoma na kuandika.","Nomino ni jina la mtu, mahali, kitu au hali.","Kitenzi huonyesha tendo au hali."],example:"Mfano: Asha anasoma kitabu. 'Asha' ni nomino na 'anasoma' ni kitenzi.",questions:[["Taja stadi mbili za lugha.","Kusikiliza na kuzungumza. Kusoma na kuandika pia ni sahihi."],["Nomino ni nini?","Ni jina la mtu, mahali, kitu au hali."]]},
+"Mathematics":{title:"Numbers and basic operations",points:["A digit is a symbol used to write numbers; the decimal system uses digits 0–9.","The four basic operations are addition, subtraction, multiplication and division.","A fraction represents part of a whole. Its numerator is above the fraction bar and its denominator is below.","Always show working when solving mathematical problems."],example:"Example: 3/4 + 1/4 = 4/4 = 1. The denominators are equal, so add the numerators.",questions:[["Calculate 25 + 17.","42."],["What does the denominator show?","It shows the number of equal parts into which the whole is divided."]]},
+"Integrated Science":{title:"Introduction to scientific learning",points:["Science involves observing, asking questions, investigating and explaining the natural world.","A fair investigation changes one factor at a time while keeping other relevant factors constant.","Laboratory safety includes following instructions, wearing appropriate protective equipment and reporting accidents.","Living things carry out life processes such as nutrition, respiration, growth, excretion and reproduction."],example:"Example: When testing how light affects plant growth, keep water, soil and plant type the same.",questions:[["State two laboratory safety rules.","Follow instructions and report spills or accidents. Other suitable safety rules are acceptable."],["What is an observation?","Information collected using the senses or suitable instruments."]]},
+"Health Education":{title:"Personal hygiene and healthy living",points:["Personal hygiene helps prevent the spread of disease.","Wash hands with soap and clean running water, especially before eating and after using the toilet.","A balanced diet contains different nutrients in appropriate amounts.","Physical activity, adequate rest and clean surroundings support good health."],example:"A healthy daily routine includes handwashing, nutritious meals, physical activity and enough sleep.",questions:[["Why is handwashing important?","It removes germs and helps prevent the spread of infections."],["Name two components of a healthy lifestyle.","Balanced diet and regular physical activity."]]},
+"Pre-Technical Studies":{title:"Safety, tools and materials",points:["Pre-technical learning develops problem-solving, creativity, practical and design skills.","Identify hazards before beginning practical work and follow the teacher's safety instructions.","Choose tools according to the task and use them correctly.","Materials have different properties, such as strength, flexibility, hardness and durability."],example:"When making a simple model, plan the design, select suitable materials, use tools safely and evaluate the finished product.",questions:[["Why should tools be used for their intended purpose?","To work accurately and reduce the risk of injury or damage."],["Name two properties of materials.","Strength and flexibility. Hardness and durability are also correct."]]},
+"Social Studies":{title:"People, places and the environment",points:["Social Studies helps learners understand people, communities, history, geography and citizenship.","A map represents places using symbols, direction and scale.","The environment includes living and non-living things around us.","Responsible citizens respect others, obey just laws and participate positively in community life."],example:"A map key explains the symbols used on a map.",questions:[["What is a map key?","A guide explaining the symbols used on a map."],["Give one responsibility of a good citizen.","Respecting others, obeying the law or protecting public property."]]},
+"Christian Religious Education":{title:"Christian values and the Bible",points:["The Bible is the sacred book of Christians and contains the Old and New Testaments.","Christian teachings encourage love, honesty, forgiveness, kindness and respect.","The Ten Commandments guide moral conduct in the biblical tradition.","Jesus taught people to love God and their neighbours."],example:"Luke 10:27 teaches love for God and love for one's neighbour.",questions:[["Name the two main divisions of the Bible.","The Old Testament and the New Testament."],["Mention one Christian value.","Love, honesty, forgiveness, kindness or respect."]]},
+"Islamic Religious Education":{title:"Islamic values and practice",points:["The Qur'an is the holy book of Islam.","Muslims believe in one God, Allah, and regard Prophet Muhammad as His messenger.","The Five Pillars are the declaration of faith, prayer, zakat, fasting in Ramadan and pilgrimage for those able.","Islam teaches honesty, charity, respect and responsibility."],example:"Zakat is obligatory giving to eligible recipients under Islamic teachings.",questions:[["Name the holy book of Islam.","The Qur'an."],["Name one of the Five Pillars of Islam.","Shahada, salah, zakat, sawm or hajj."]]},
+"Hindu Religious Education":{title:"Hindu beliefs and values",points:["Hinduism is a diverse religious tradition with many schools, practices and forms of worship.","Dharma refers broadly to duty, right conduct and living responsibly.","Karma concerns the moral significance of actions and their consequences.","Respect, truthfulness, self-discipline and compassion are important values."],example:"Showing compassion by helping someone in need is an example of caring conduct.",questions:[["What does dharma broadly refer to?","Duty, right conduct and responsible living."],["Name one value encouraged in Hindu traditions.","Truthfulness, compassion, respect or self-discipline."]]},
+"Agriculture":{title:"Introduction to agriculture",points:["Agriculture involves crop production, livestock keeping and the management of agricultural resources.","Crops need suitable soil, water, air, light and nutrients to grow.","Soil preparation helps create suitable conditions for planting and root development.","Farm hygiene and proper care help reduce pests and diseases."],example:"Before planting, a farmer can clear the plot safely, prepare the soil and select healthy seeds.",questions:[["Name two things plants need to grow.","Water and sunlight. Air, nutrients and suitable soil are also needed."],["Why is weeding important?","It reduces competition for water, light, nutrients and space."]]},
+"Creative Arts":{title:"Elements of art and design",points:["Creative Arts develops imagination, communication and practical artistic skills.","Elements of art include line, shape, colour, texture, form and space.","A design process may involve generating ideas, planning, creating and evaluating.","Respect other people's creative work and acknowledge sources of inspiration."],example:"A poster can use colour, lettering and images to communicate a clear message.",questions:[["Name two elements of art.","Line and colour. Shape, texture, form and space are also correct."],["What is the purpose of evaluating artwork?","To identify strengths and areas that can be improved."]]},
+"Sports and Physical Education":{title:"Physical fitness and safety",points:["Physical education develops movement skills, fitness, teamwork and healthy habits.","Warm up before vigorous activity and cool down afterwards.","Fitness includes endurance, strength, flexibility, balance and coordination.","Follow rules, respect opponents and use safe playing areas."],example:"A warm-up may include light jogging and gentle dynamic movements.",questions:[["Why do we warm up before exercise?","To prepare the body for activity and reduce the risk of injury."],["Name two components of fitness.","Endurance and strength."]]},
+"Life Skills Education":{title:"Self-awareness and decision-making",points:["Life skills help people deal effectively with everyday challenges.","Self-awareness means understanding one's strengths, feelings, values and areas for growth.","Good decision-making involves identifying a problem, considering options and consequences, then choosing responsibly.","Communication includes listening respectfully and expressing ideas clearly."],example:"When facing peer pressure, pause, consider the consequences and make a safe decision.",questions:[["What is self-awareness?","Understanding one's own strengths, feelings, values and areas for growth."],["Give one step in responsible decision-making.","Identify the problem, consider options or consequences, and choose responsibly."]]},
+"Computer Science":{title:"Digital devices and safe use",points:["A computer system accepts data, processes it, stores it and produces information.","Hardware refers to physical parts of a computer; software refers to programs and instructions.","Use strong, unique passwords and never share private login details.","Treat others respectfully online and verify information before sharing it."],example:"A keyboard is an input device; a monitor is an output device.",questions:[["What is hardware?","The physical parts of a computer system."],["Give one way to stay safe online.","Use strong passwords, protect personal information or verify links and messages."]]},
+"Business Studies":{title:"Introduction to business",points:["A business provides goods or services to meet people's needs and wants.","An entrepreneur identifies an opportunity and organises resources to start or operate a business.","Revenue is money earned from sales; profit is what remains after expenses are subtracted from revenue.","Good customer care builds trust and encourages repeat business."],example:"If sales revenue is KSh 5,000 and expenses are KSh 3,500, profit is KSh 1,500.",questions:[["What is a business?","An activity or organisation that provides goods or services."],["Calculate profit when revenue is KSh 800 and expenses are KSh 500.","KSh 300."]]},
+"Science and Technology":{title:"Scientific inquiry",points:["Science and technology help people understand the world and solve practical problems.","Observe carefully, ask questions, make predictions and test ideas safely.","Keep a record of methods, observations and results.","Use technology responsibly and protect the environment."],example:"A simple investigation can compare how quickly different materials absorb water.",questions:[["Name one stage of scientific investigation.","Observation, question, prediction, experiment or conclusion."],["Why record results?","To keep evidence that can be examined and compared."]]},
+"Biology":{title:"Cells and living organisms",points:["Biology is the study of living organisms.","The cell is the basic structural and functional unit of life.","Many plant cells have a cell wall and chloroplasts; animal cells do not have these structures.","Organisms are organised into levels, including cells, tissues, organs and organ systems."],example:"The human heart is an organ made of different tissues working together.",questions:[["What is the basic unit of life?","The cell."],["Name one structure found in plant cells but not animal cells.","A cell wall or chloroplast."]]},
+"Chemistry":{title:"Matter and its properties",points:["Chemistry is the study of substances, their properties and how they change.","Matter has mass and occupies space.","The three common states of matter are solid, liquid and gas.","A physical change does not form a new substance; a chemical change forms one or more new substances."],example:"Melting ice is a physical change because the substance remains water.",questions:[["Name the three common states of matter.","Solid, liquid and gas."],["Is melting ice a physical or chemical change?","A physical change."]]},
+"Physics":{title:"Measurement and forces",points:["Physics studies matter, energy, forces and how they interact.","Measurements should use suitable instruments and standard units.","A force is a push or a pull that can change an object's motion or shape.","Speed is distance travelled divided by time taken."],example:"If a learner travels 100 metres in 20 seconds, average speed is 5 m/s.",questions:[["What is a force?","A push or pull."],["Calculate speed for 60 metres travelled in 10 seconds.","6 metres per second (6 m/s)."]]},
+"History and Government":{title:"Studying the past and governance",points:["History studies and interprets evidence about past human experiences.","Sources of historical information include oral accounts, written records and archaeological evidence.","Government organises public affairs and provides leadership and services.","Citizens have rights and responsibilities under the Constitution and laws."],example:"An archaeologist may study pottery remains to learn about past communities.",questions:[["Name two sources of historical information.","Oral accounts and written records. Archaeological evidence is also correct."],["State one role of government.","Providing public services, maintaining law and order or protecting rights."]]},
+"Geography":{title:"The physical and human environment",points:["Geography studies places, people, environments and relationships between them.","Physical features include mountains, rivers, plains and valleys.","Weather describes short-term atmospheric conditions; climate describes long-term patterns.","Maps help represent and understand the distribution of features."],example:"A weather report describes conditions expected today, while climate describes typical patterns over many years.",questions:[["Differentiate weather from climate.","Weather is short-term atmospheric conditions; climate is the long-term pattern."],["Name one physical feature.","Mountain, river, plain or valley."]]},
+"Computer Studies":{title:"Computer fundamentals",points:["A computer processes data to produce information.","Input devices enter data; output devices present processed information.","An operating system manages computer hardware and software resources.","Back up important files and use secure passwords."],example:"A mouse is an input device, while a printer is an output device.",questions:[["Give one input device.","Keyboard, mouse, scanner or microphone."],["What is an operating system?","System software that manages computer resources and provides services for applications."]]},
+"French":{title:"Basic French greetings",points:["Bonjour means hello or good morning.","Bonsoir means good evening.","Merci means thank you.","Je m'appelle… means my name is…"],example:"Bonjour! Je m'appelle Amina. = Hello! My name is Amina.",questions:[["What does merci mean?","Thank you."],["Translate bonjour.","Hello / good morning."]]},
+"Home Science":{title:"Food, nutrition and home care",points:["Food provides energy and nutrients needed for growth, repair and good health.","A balanced diet includes a variety of foods in suitable proportions.","Keep food preparation areas, utensils and hands clean.","Plan household tasks and use resources carefully."],example:"Wash fruits and vegetables with clean water before eating or preparing them.",questions:[["Why is a balanced diet important?","It supplies nutrients needed for energy, growth, repair and health."],["Name one food hygiene practice.","Wash hands, clean utensils or store food safely."]]},
+"Art and Design":{title:"Drawing and visual communication",points:["Art and Design communicates ideas through visual forms.","Elements include line, tone, colour, texture, shape and space.","Sketching helps explore ideas before producing a final artwork.","Use and store art materials safely."],example:"A tonal drawing uses light and dark areas to suggest form and depth.",questions:[["Name two elements of design.","Line and colour. Tone, texture, shape and space are also correct."],["Why make a sketch first?","To plan and test ideas before making the final artwork."]]}
+};
+const cbcLevels=["Grade 7","Grade 8","Grade 9"];
+const levels844=["Primary Class 1","Primary Class 2","Primary Class 3","Primary Class 4","Primary Class 5","Primary Class 6","Primary Class 7","Primary Class 8","Secondary Form 1","Secondary Form 2","Secondary Form 3","Secondary Form 4"];
+const $=id=>document.getElementById(id);
+let currentView="learn";
+function subjectsFor(curriculum,level){
+ if(curriculum==="CBC") return juniorSubjects;
+ if(level.includes("Secondary")) return secondarySubjects;
+ return primarySubjects;
+}
+function fillLevels(select,curr){select.innerHTML=(curr==="CBC"?cbcLevels:levels844).map(x=>`<option>${x}</option>`).join("");}
+function fillSubjects(select,curr,level){select.innerHTML=subjectsFor(curr,level).map(x=>`<option>${x}</option>`).join("");}
+function getCurr(){return $("curriculum").value}
+function render(){
+ const curr=getCurr(),level=$("level").value,sub=$("subject").value,term=$("search").value.trim().toLowerCase();
+ const filtered=subjectsFor(curr,level).filter(s=>!term||s.toLowerCase().includes(term)||(notes[s]&&JSON.stringify(notes[s]).toLowerCase().includes(term)));
+ $("subjectCards").innerHTML=filtered.map(s=>`<article class="card"><span class="tag">${curr}</span><h3>${s}</h3><p>${notes[s]?notes[s].title:"Learning area resource section"}</p><button onclick="openLesson('${s.replace(/'/g,"\\'")}')">Open notes</button></article>`).join("")||'<div class="empty">No matching learning area. Try another search.</div>';
+ if(filtered.includes(sub)) openLesson(sub); else $("lessonArea").innerHTML="";
+}
+function openLesson(subject){
+ const data=notes[subject];
+ if(!data){$("lessonArea").innerHTML=`<div class="lesson"><h2>${subject}</h2><p>Resources for this learning area are being prepared. Add teacher-approved notes and activities here as the library grows.</p></div>`;return;}
+ $("lessonArea").innerHTML=`<article class="lesson"><span class="tag">${$("level").value}</span><span class="tag">${subject}</span><h2>${data.title}</h2><h3>Learning notes</h3><ul>${data.points.map(p=>`<li>${p}</li>`).join("")}</ul><h3>Worked example</h3><p>${data.example}</p><div class="actions no-print"><button onclick="window.print()">Print / Save as PDF</button><button class="secondary" onclick="copyLesson('${subject.replace(/'/g,"\\'")}')">Copy notes</button></div><small>Use these introductory notes alongside your teacher's current curriculum design and class materials.</small></article>`;
+}
+function copyLesson(subject){const d=notes[subject];const t=subject+"\n"+d.title+"\n\n"+d.points.join("\n")+"\n\nExample: "+d.example;navigator.clipboard?.writeText(t).then(()=>alert("Notes copied." )).catch(()=>alert("Copy is not available in this browser. Use Print / Save as PDF."));}
+function setupRevision(){
+ const curr=getCurr(),level=$("qLevel").value;fillSubjects($("qSubject"),curr,level);renderQuestions();
+}
+function renderQuestions(){
+ const subject=$("qSubject").value,d=notes[subject];
+ $("questionArea").innerHTML=d?`<div class="lesson"><h2>${subject}: Practice</h2>${d.questions.map((q,i)=>`<div class="card" style="margin:10px 0"><b>${i+1}. ${q[0]}</b><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join("")}</div>`:'<div class="empty">Choose a subject to see practice questions.</div>';
+}
+$("curriculum").addEventListener("change",()=>{fillLevels($("level"),getCurr());fillSubjects($("subject"),getCurr(),$("level").value);render();});
+$("level").addEventListener("change",()=>{fillSubjects($("subject"),getCurr(),$("level").value);render();});
+$("subject").addEventListener("change",()=>openLesson($("subject").value));
+$("search").addEventListener("input",render);
+$("qLevel").addEventListener("change",setupRevision);$("qSubject").addEventListener("change",renderQuestions);
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ ["learn","revision","about"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==b.dataset.view));currentView=b.dataset.view;
+}));
+fillLevels($("level"),"CBC");fillSubjects($("subject"),"CBC",$("level").value);render();
+fillLevels($("qLevel"),"CBC");fillSubjects($("qSubject"),"CBC",$("qLevel").value);renderQuestions();
+</script>
+</body></html>
 
 </body>
 
