@@ -138,10 +138,107 @@ function answer(value) {
   }
 
   document.getElementById("score").textContent =
+    
     "Questions answered correctly: " + correct;
 }
 </script>
+<section id="grade7-pretechnical" style="padding:20px; background:#f1f5f9; color:#172554; border-radius:12px; margin:20px 0;">
+
+<h2>Grade 7 – Pre-Technical Studies</h2>
+<p>Welcome to your Pre-Technical Studies learning centre.</p>
+
+<h3>Topic 1: Introduction to Pre-Technical Studies</h3>
+<p><strong>Meaning:</strong> Pre-Technical Studies introduces learners to practical skills, design, technology, tools, materials and problem-solving.</p>
+
+<p><strong>Learning objectives:</strong></p>
+<ul>
+<li>Explain the meaning of Pre-Technical Studies.</li>
+<li>Identify areas where technical skills are applied.</li>
+<li>Explain the importance of creativity and innovation.</li>
+</ul>
+
+<p><strong>Importance of Pre-Technical Studies:</strong></p>
+<ul>
+<li>Develops practical skills.</li>
+<li>Encourages creativity.</li>
+<li>Promotes problem-solving.</li>
+<li>Prepares learners for future careers.</li>
+</ul>
+
+<h3>Topic 2: Safety in the Working Environment</h3>
+<p>Safety means protecting ourselves and others from accidents and injuries when working.</p>
+
+<p><strong>Safety rules:</strong></p>
+<ul>
+<li>Wear appropriate protective clothing.</li>
+<li>Keep the working area clean.</li>
+<li>Use tools correctly.</li>
+<li>Follow instructions.</li>
+<li>Report accidents immediately.</li>
+<li>Never play with tools or equipment.</li>
+</ul>
+
+<h3>Topic 3: Materials and Their Properties</h3>
+<p>Materials are substances used to make different products.</p>
+
+<p><strong>Examples of materials:</strong></p>
+<ul>
+<li>Wood – used in furniture making.</li>
+<li>Metal – used in construction and tools.</li>
+<li>Plastic – used in containers.</li>
+<li>Glass – used in windows.</li>
+<li>Fabric – used in clothing.</li>
+</ul>
+
+<h3>Topic 4: Tools and Equipment</h3>
+<p>Tools are objects used to perform different tasks.</p>
+<ul>
+<li>Hammer – driving nails.</li>
+<li>Screwdriver – tightening and loosening screws.</li>
+<li>Ruler – measuring length.</li>
+<li>Saw – cutting suitable materials.</li>
+<li>Pliers – gripping and bending materials.</li>
+</ul>
+
+<h3>Topic 5: Technical Drawing</h3>
+<p>Technical drawing communicates ideas and designs using lines, symbols and measurements.</p>
+<ul>
+<li>Freehand drawing.</li>
+<li>Geometrical drawing.</li>
+<li>Use of drawing instruments.</li>
+<li>Simple product sketches.</li>
+</ul>
+
+<h3>Topic 6: Design and Problem Solving</h3>
+<p>The design process involves identifying a problem, generating ideas, planning, making and evaluating a solution.</p>
+
+<h3>Grade 7 Revision Quiz</h3>
+<p id="question">1. Which tool is used for driving nails?</p>
+
+<button onclick="checkAnswer('hammer')" style="padding:10px; margin:5px;">A. Hammer</button>
+<button onclick="checkAnswer('ruler')" style="padding:10px; margin:5px;">B. Ruler</button>
+<button onclick="checkAnswer('saw')" style="padding:10px; margin:5px;">C. Saw</button>
+
+<p id="quiz-result" aria-live="polite"></p>
+
+<script>
+function checkAnswer(answer) {
+  const result = document.getElementById('quiz-result');
+  if (answer === 'hammer') {
+    result.textContent = 'Correct! A hammer is used for driving nails.';
+    result.style.color = 'green';
+  } else {
+    result.textContent = 'Not quite. Try again!';
+    result.style.color = 'red';
+  }
+}
+</script>
+
+</section>
+
+
 
 </body>
+
 </html>
 
