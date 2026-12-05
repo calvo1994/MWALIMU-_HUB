@@ -1574,5 +1574,406 @@ render();
 </script>
 </section>
 
+<section id="elimuplex-junior">
+<style>
+#elimuplex-junior{font-family:Arial,sans-serif;background:#f3f7fc;color:#17345b;padding:20px;border-radius:14px}
+#elimuplex-junior h2,#elimuplex-junior h3{color:#0756a5}
+#elimuplex-junior .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:15px 0}
+#elimuplex-junior input,#elimuplex-junior select{padding:12px;border:1px solid #bbcce0;border-radius:8px;width:100%;box-sizing:border-box}
+#elimuplex-junior article{background:white;padding:18px;margin:12px 0;border-left:5px solid #0874ce;border-radius:10px}
+#elimuplex-junior li{margin:7px 0}
+#elimuplex-junior button{background:#0756a5;color:white;padding:10px 15px;border:0;border-radius:7px;cursor:pointer}
+#elimuplex-junior .answers{display:none;background:#edf6ff;padding:12px;margin-top:10px;border-radius:8px}
+</style>
+
+<h2>ELIMUPLEX – Junior School Notes</h2>
+<p>Grades 7, 8 and 9 learning materials.</p>
+
+<div class="filters">
+<select id="ej-grade">
+<option value="all">All grades</option>
+<option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+</select>
+<select id="ej-area">
+<option value="all">All learning areas</option>
+<option>English</option><option>Kiswahili</option>
+<option>Mathematics</option><option>Integrated Science</option>
+<option>Social Studies</option><option>Agriculture</option>
+<option>Pre-Technical Studies</option><option>Business Studies</option>
+<option>Computer Studies</option><option>Creative Arts and Sports</option>
+<option>CRE</option>
+</select>
+<input id="ej-search" placeholder="Search notes and topics...">
+</div>
+<div id="ej-results"></div>
+
+<script>
+(()=>{
+const lessons=[
+{
+g:"Grade 7",a:"English",t:"Communication Skills",
+o:"Apply effective listening, speaking and communication skills.",
+n:["Communication is the process of sharing information, ideas and feelings.","Verbal communication uses spoken or written words.","Non-verbal communication uses gestures, facial expressions and body movements.","Effective listening requires attention and respect for the speaker.","Feedback helps confirm whether a message has been understood.","Communication may be formal or informal depending on the situation."],
+e:["A discussion in class is verbal communication.","Nodding may show understanding.","A formal letter is used for official communication."],
+act:"In pairs, practise introducing yourselves and holding a short respectful conversation.",
+q:["What is communication?","Give two forms of communication.","Why is feedback important?"],
+ans:["Sharing information, ideas and feelings.","Verbal and non-verbal communication.","It helps confirm understanding."]
+},
+{
+g:"Grade 7",a:"Kiswahili",t:"Mawasiliano",
+o:"Kutumia lugha kwa ufasaha katika mawasiliano.",
+n:["Mawasiliano ni mchakato wa kupashana habari, mawazo na hisia.","Mawasiliano ya mdomo hutumia maneno yanayozungumzwa.","Mawasiliano ya maandishi hutumia maandishi.","Ishara na sura za uso zinaweza kuwasilisha ujumbe.","Mzungumzaji bora huzingatia mada na kutumia lugha ya heshima.","Msikilizaji bora huwa makini na kutoa majibu yanayofaa."],
+e:["Mazungumzo","Hotuba","Barua","Majadiliano"],
+act:"Fanyeni majadiliano kuhusu umuhimu wa elimu katika jamii.",
+q:["Mawasiliano ni nini?","Taja aina mbili za mawasiliano.","Msikilizaji bora anapaswa kufanya nini?"],
+ans:["Kupashana habari, mawazo na hisia.","Ya mdomo na maandishi.","Kusikiliza kwa makini na kujibu ipasavyo."]
+},
+{
+g:"Grade 7",a:"Mathematics",t:"Integers and Number Operations",
+o:"Represent and perform operations involving positive and negative integers.",
+n:["Integers are whole numbers, their negatives and zero.","Positive integers are greater than zero.","Negative integers are less than zero.","Zero is neither positive nor negative.","On a number line, numbers increase towards the right.","Adding a negative integer moves left on the number line.","Subtracting a negative number is equivalent to adding its positive value."],
+e:["5 + (-2) = 3","-3 + 6 = 3","4 - (-2) = 6","-2 × 3 = -6"],
+act:"Draw a number line and demonstrate addition and subtraction of integers.",
+q:["Calculate 7 + (-3).","Calculate -4 + 9.","Calculate 5 - (-2)."],
+ans:["4.","5.","7."]
+},
+{
+g:"Grade 7",a:"Integrated Science",t:"Scientific Investigation",
+o:"Use scientific procedures to investigate questions.",
+n:["Science involves observing, asking questions and investigating the natural world.","An observation is information obtained using the senses or instruments.","A hypothesis is a possible explanation that can be tested.","An experiment is a planned investigation.","Variables are factors that may affect an experiment.","A fair test changes one factor while keeping other relevant factors constant.","Results should be recorded honestly and used to draw conclusions."],
+e:["Question: Does light affect plant growth?","Independent variable: amount of light.","Dependent variable: plant growth."],
+act:"Plan a safe investigation comparing plant growth under different light conditions.",
+q:["What is a hypothesis?","What is an experiment?","Why should results be recorded honestly?"],
+ans:["A possible explanation that can be tested.","A planned scientific investigation.","To make conclusions reliable and truthful."]
+},
+{
+g:"Grade 7",a:"Social Studies",t:"Citizenship and the Constitution",
+o:"Explain citizenship, constitutional rights and responsibilities in Kenya.",
+n:["Citizenship is recognised membership of a country.","The Constitution of Kenya is the supreme law of the country.","The Constitution provides for rights and freedoms.","Citizens also have responsibilities towards other people and the country.","Good citizenship includes respecting the law, protecting public property and participating responsibly in society.","The rule of law means everyone is subject to the law."],
+e:["Respecting other people's rights.","Protecting public property.","Obeying lawful rules."],
+act:"Discuss examples of responsible citizenship in school and the community.",
+q:["What is citizenship?","What is the supreme law of Kenya?","Give two responsibilities of citizens."],
+ans:["Recognised membership of a country.","The Constitution of Kenya.","Obeying laws and respecting other people's rights."]
+},
+{
+g:"Grade 7",a:"Agriculture",t:"Introduction to Crop Production",
+o:"Explain basic practices involved in growing crops.",
+n:["Agriculture involves crop production, livestock keeping and related activities.","Crop production begins with selecting a suitable crop and quality planting materials.","Land should be prepared appropriately before planting.","Spacing gives plants enough room to grow.","Weeding reduces competition for nutrients, water and light.","Pests and diseases should be managed using safe recommended practices.","Harvesting should be done when crops are mature."],
+e:["Maize is a cereal crop.","Beans are legumes.","Vegetables provide vitamins and minerals."],
+act:"Prepare a small demonstration garden and record the stages of crop growth.",
+q:["What is agriculture?","Why is weeding important?","Name two examples of crops."],
+ans:["Growing crops, keeping livestock and related activities.","It reduces competition for resources.","Maize and beans."]
+},
+{
+g:"Grade 7",a:"Pre-Technical Studies",t:"Tools, Materials and Workshop Safety",
+o:"Identify tools and practise safety when working with materials.",
+n:["Pre-Technical Studies introduces practical skills, design and technology.","Tools are equipment used to perform particular tasks.","Materials are substances used to make products.","Measuring tools help determine length, width and other dimensions.","Marking tools show where cutting, drilling or shaping should take place.","Workshop safety involves using tools correctly and following instructions.","Personal protective equipment may include goggles, gloves and suitable footwear.","Damaged tools should not be used."],
+e:["Ruler – measuring.","Try square – checking right angles.","Hand saw – cutting suitable materials.","Goggles – protecting the eyes."],
+act:"Identify common workshop tools and explain their correct uses under teacher supervision.",
+q:["What is a tool?","Give two examples of measuring tools.","Why is workshop safety important?"],
+ans:["Equipment used to perform a task.","Ruler and tape measure.","To prevent accidents and injuries."]
+},
+{
+g:"Grade 7",a:"Business Studies",t:"Introduction to Business",
+o:"Explain the meaning and importance of business activities.",
+n:["A business is an activity involving the production or exchange of goods and services.","Goods are physical items that satisfy human needs and wants.","Services are activities performed to benefit others.","Entrepreneurs identify opportunities and organise resources to start businesses.","Business activities create employment and provide goods and services.","A customer is a person who buys or uses goods and services."],
+e:["Shop – sells goods.","Transport company – provides a service.","Bakery – produces bread."],
+act:"Identify five businesses in your community and classify them according to the goods or services they provide.",
+q:["What is a business?","Differentiate goods from services.","Who is an entrepreneur?"],
+ans:["An activity involving production or exchange of goods and services.","Goods are physical items; services are activities.","A person who identifies opportunities and organises resources to establish a business."]
+},
+{
+g:"Grade 7",a:"Computer Studies",t:"Introduction to Computers",
+o:"Identify computer components and describe their functions.",
+n:["A computer is an electronic device that receives, processes, stores and produces information.","Hardware refers to the physical parts of a computer.","Software refers to programmes and instructions used by a computer.","Input devices enter data into a computer.","Processing involves working on data to produce information.","Output devices present processed information.","Storage devices keep data for future use."],
+e:["Keyboard – input.","Monitor – output.","Processor – processing.","Flash disk – storage."],
+act:"Identify computer components and classify them as input, processing, output or storage devices.",
+q:["What is a computer?","What is hardware?","Give two output devices."],
+ans:["An electronic device that processes data into information.","The physical parts of a computer.","Monitor and printer."]
+},
+{
+g:"Grade 7",a:"Creative Arts and Sports",t:"Elements of Art and Design",
+o:"Apply elements of art and design in creative work.",
+n:["Line is a mark made between points.","Shape is an enclosed area.","Form refers to objects with three dimensions.","Colour adds meaning and visual appeal.","Texture describes how a surface looks or feels.","Space refers to the area around or within an artwork.","Artists combine elements to communicate ideas."],
+e:["A circle is a shape.","A cube is a three-dimensional form.","Rough and smooth are examples of texture."],
+act:"Create a drawing using lines, shapes, colour and texture.",
+q:["Name four elements of art.","What is form?","What is texture?"],
+ans:["Line, shape, colour and texture.","An object with three dimensions.","How a surface looks or feels."]
+},
+{
+g:"Grade 7",a:"CRE",t:"The Bible and Christian Living",
+o:"Use biblical teachings to guide daily decisions.",
+n:["The Bible is the sacred book of Christians.","It contains the Old Testament and New Testament.","The Ten Commandments provide moral guidance in the Old Testament.","Jesus taught love, forgiveness, honesty and service.","Christian living involves applying biblical teachings in everyday situations.","Prayer is an important part of Christian worship."],
+e:["Love your neighbour.","Tell the truth.","Forgive others.","Help people in need."],
+act:"Discuss a situation involving dishonesty and explain how Christian teachings can guide a learner.",
+q:["Name the two main sections of the Bible.","Give two Christian values.","What is prayer?"],
+ans:["Old Testament and New Testament.","Love and forgiveness, for example.","Communication with God."]
+},
+
+{
+g:"Grade 8",a:"English",t:"Functional Writing",
+o:"Produce clear formal and informal written communication.",
+n:["Functional writing is writing for a specific practical purpose.","A formal letter follows an accepted structure and uses polite language.","An informal letter is written to friends or family.","An email uses a subject line, greeting, message and closing.","A report presents information about an activity or event.","A notice communicates important information to a target audience.","The intended audience determines the language and format used."],
+e:["Application letter.","Invitation letter.","School activity report.","Meeting notice."],
+act:"Write a formal letter requesting permission to organise a school activity.",
+q:["What is functional writing?","Give two examples of functional writing.","Why should a writer consider the audience?"],
+ans:["Writing intended to achieve a practical purpose.","Letters and reports, for example.","To use suitable language and format."]
+},
+{
+g:"Grade 8",a:"Kiswahili",t:"Insha za Kazi Maalum",
+o:"Kuandika maandishi kulingana na madhumuni maalum.",
+n:["Maandishi ya kazi maalum huwa na lengo maalum la mawasiliano.","Barua rasmi hutumiwa katika mawasiliano ya kikazi au kiofisi.","Barua ya kirafiki hutumiwa kuwasiliana na watu tunaowafahamu.","Ripoti hutoa maelezo kuhusu tukio au shughuli.","Tangazo hutoa habari muhimu kwa hadhira lengwa.","Lugha, mpangilio na mtindo hutegemea madhumuni ya maandishi."],
+e:["Barua rasmi.","Barua ya kirafiki.","Ripoti.","Tangazo."],
+act:"Andika tangazo la mkutano wa wanafunzi shuleni.",
+q:["Maandishi ya kazi maalum ni nini?","Taja aina mbili za maandishi hayo.","Ripoti hutumika kwa madhumuni gani?"],
+ans:["Maandishi yanayoandikwa kwa lengo maalum.","Barua na ripoti, kwa mfano.","Kutoa maelezo kuhusu tukio au shughuli."]
+},
+{
+g:"Grade 8",a:"Mathematics",t:"Algebraic Expressions",
+o:"Form and simplify algebraic expressions.",
+n:["Algebra uses letters and symbols to represent numbers.","A variable is a letter representing an unknown or changing value.","A constant is a fixed numerical value.","A coefficient is the number multiplying a variable.","Like terms have the same variables raised to the same powers.","Like terms can be combined by adding or subtracting their coefficients.","The distributive property allows multiplication across brackets."],
+e:["3x + 2x = 5x.","4a + 3 - a = 3a + 3.","2(x + 3) = 2x + 6."],
+act:"Simplify five algebraic expressions and explain each step.",
+q:["What is a variable?","Simplify 4x + 3x.","Expand 3(a + 2)."],
+ans:["A letter representing an unknown or changing value.","7x.","3a + 6."]
+},
+{
+g:"Grade 8",a:"Integrated Science",t:"Force and Motion",
+o:"Describe forces and their effects on objects.",
+n:["A force is a push or pull acting on an object.","Forces can change the speed, direction or shape of an object.","A balanced force produces no change in an object's motion.","An unbalanced force can change an object's motion.","Friction opposes relative motion between surfaces in contact.","Gravity attracts objects towards one another.","Motion describes a change in position over time."],
+e:["Pushing a trolley applies force.","Friction helps shoes grip the ground.","Gravity causes unsupported objects to fall towards Earth."],
+act:"Use a toy car on different surfaces to observe how friction affects movement.",
+q:["What is force?","What is friction?","What can an unbalanced force do?"],
+ans:["A push or pull.","A force that opposes relative motion between surfaces.","Change an object's motion."]
+},
+{
+g:"Grade 8",a:"Social Studies",t:"Democracy and Governance",
+o:"Explain democratic principles and responsible leadership.",
+n:["Democracy is a system of government in which people participate in decision-making.","Elections allow citizens to choose representatives.","The rule of law requires everyone to obey the law.","Accountability means leaders should explain their decisions and actions.","Transparency involves openness in public affairs.","Participation enables citizens to contribute to decisions affecting society.","Human rights should be respected in a democratic society."],
+e:["Voting in elections.","Taking part in public participation.","Holding leaders accountable."],
+act:"Hold a class election and discuss fairness, voting and accountability.",
+q:["What is democracy?","What is accountability?","Why are elections important?"],
+ans:["A system allowing people to participate in governing.","The duty to explain and take responsibility for actions.","They allow citizens to choose representatives."]
+},
+{
+g:"Grade 8",a:"Agriculture",t:"Soil Fertility and Conservation",
+o:"Explain methods of maintaining soil fertility and preventing erosion.",
+n:["Soil fertility is the ability of soil to support plant growth.","Organic matter improves soil structure and adds nutrients.","Compost and well-decomposed manure can improve soil fertility.","Soil erosion is the removal of topsoil by water or wind.","Terracing reduces the speed of water flowing down slopes.","Mulching covers the soil and helps conserve moisture.","Crop rotation can help maintain soil health."],
+e:["Mulching with dry grass.","Planting cover crops.","Terracing on slopes.","Adding compost."],
+act:"Design a simple soil conservation plan for a sloping school garden.",
+q:["What is soil fertility?","What is soil erosion?","Name two soil conservation methods."],
+ans:["The ability of soil to support plant growth.","Removal of topsoil by water or wind.","Terracing and mulching."]
+},
+{
+g:"Grade 8",a:"Pre-Technical Studies",t:"Design Process and Drawing",
+o:"Apply the design process to solve practical problems.",
+n:["Design is the process of planning a product or solution.","A design problem identifies a need that requires a solution.","Research helps the designer understand the problem.","Sketches communicate ideas visually.","Dimensions show the measurements of an object.","A prototype is an early model used to test a design.","Evaluation identifies strengths and areas for improvement."],
+e:["Designing a simple desk organiser.","Sketching a storage box.","Building a model using cardboard."],
+act:"Design and make a simple stationery holder from safe recycled materials.",
+q:["What is design?","What is a prototype?","Why do designers evaluate their work?"],
+ans:["Planning a product or solution.","An early model used to test a design.","To identify strengths and areas needing improvement."]
+},
+{
+g:"Grade 8",a:"Business Studies",t:"Entrepreneurship and Business Opportunities",
+o:"Identify business opportunities and qualities of entrepreneurs.",
+n:["Entrepreneurship involves identifying opportunities and organising resources to establish a business.","A business opportunity is a need or problem that can be addressed through a product or service.","Entrepreneurs may demonstrate creativity, persistence and responsible decision-making.","A business plan describes the objectives and operations of a business.","Market research helps identify customers and their needs.","Profit is the excess of revenue over expenses when revenue is higher."],
+e:["Selling locally produced food.","Offering repair services.","Producing reusable shopping bags."],
+act:"Identify a problem in your community and propose a small business solution.",
+q:["What is entrepreneurship?","What is market research?","What is profit?"],
+ans:["Identifying opportunities and organising resources to establish a business.","Collecting information about customers and markets.","Revenue minus expenses when revenue exceeds expenses."]
+},
+{
+g:"Grade 8",a:"Computer Studies",t:"Computer Networks and Internet Safety",
+o:"Explain basic networking and practise safe internet use.",
+n:["A computer network connects devices so they can share information and resources.","A local area network connects devices within a limited area.","The internet is a worldwide network of interconnected networks.","A web browser is used to access websites.","Personal information should be protected online.","Strong passwords should be unique and kept private.","Users should avoid suspicious links and report online harassment."],
+e:["School computers connected to a network.","A browser used to access learning resources.","A secure password that is not shared."],
+act:"Create a class poster showing five rules for safe internet use.",
+q:["What is a computer network?","What is a web browser?","Give two internet safety rules."],
+ans:["Connected devices that share information or resources.","Software used to access websites.","Protect passwords and avoid suspicious links."]
+},
+{
+g:"Grade 8",a:"Creative Arts and Sports",t:"Movement and Physical Fitness",
+o:"Explain physical fitness and participate safely in activities.",
+n:["Physical fitness is the ability to perform daily activities effectively.","Endurance helps the body sustain activity over time.","Strength is the ability of muscles to exert force.","Flexibility is the ability of joints to move through a range of motion.","Warm-up prepares the body for exercise.","Cool-down helps the body return gradually to its resting state.","Hydration and safe equipment are important during physical activity."],
+e:["Jogging develops endurance.","Stretching improves flexibility.","Body-weight exercises can develop strength."],
+act:"Perform a teacher-guided warm-up, simple fitness activity and cool-down.",
+q:["What is endurance?","Why do we warm up?","Why is hydration important?"],
+ans:["The ability to sustain physical activity.","To prepare the body for exercise.","To replace water lost through sweating."]
+},
+{
+g:"Grade 8",a:"CRE",t:"Christian Ethics and Decision-Making",
+o:"Apply Christian principles when making decisions.",
+n:["Ethics refers to principles that guide behaviour and decisions.","Christian ethics are informed by biblical teachings.","Honesty promotes trust.","Justice involves fairness and respect for rights.","Forgiveness helps restore relationships.","Love encourages care for other people.","Responsible decisions consider their effects on individuals and the community."],
+e:["Returning lost property demonstrates honesty.","Treating learners fairly demonstrates justice.","Helping a person in need demonstrates love."],
+act:"Discuss a conflict between friends and identify a peaceful Christian response.",
+q:["What is ethics?","What does justice mean?","Give two Christian values."],
+ans:["Principles that guide behaviour and decisions.","Fairness and respect for rights.","Love and honesty, for example."]
+},
+
+{
+g:"Grade 9",a:"English",t:"Argumentative Writing",
+o:"Construct arguments supported by evidence.",
+n:["Argumentative writing presents a position on an issue.","A thesis statement expresses the writer's main position.","Arguments should be supported by facts, examples and logical explanations.","A counterargument presents an opposing view.","A rebuttal responds to an opposing argument.","A conclusion summarises the position and reinforces the main points.","Writers should use respectful and appropriate language."],
+e:["Topic: Should schools promote environmental clubs?","Position: Yes, because learners develop conservation skills and responsibility."],
+act:"Write an argumentative composition on whether every school should have an environmental club.",
+q:["What is an argument?","What is a thesis statement?","Why is evidence important?"],
+ans:["A reasoned position supported by explanations or evidence.","A sentence expressing the main position.","It makes arguments more convincing and reliable."]
+},
+{
+g:"Grade 9",a:"Kiswahili",t:"Insha za Hoja",
+o:"Kuwasilisha hoja kwa mpangilio na ushahidi.",
+n:["Insha ya hoja huwasilisha msimamo kuhusu mada fulani.","Hoja ni sababu inayotumiwa kuunga mkono au kupinga wazo.","Utangulizi huonyesha mada na msimamo wa mwandishi.","Mwili wa insha huwa na hoja zinazofafanuliwa kwa mifano.","Hoja pinzani ni mawazo yanayopingana na msimamo wa mwandishi.","Hitimisho hufupisha hoja kuu na kusisitiza msimamo."],
+e:["Mada: Umuhimu wa kutunza mazingira.","Hoja: Mazingira safi husaidia kulinda afya.","Mfano: Kuweka taka katika sehemu zinazofaa."],
+act:"Andika insha ya hoja kuhusu umuhimu wa elimu kwa vijana.",
+q:["Insha ya hoja ni nini?","Hoja ni nini?","Kwa nini mifano ni muhimu katika insha?"],
+ans:["Insha inayowasilisha msimamo kuhusu mada.","Sababu inayounga mkono au kupinga wazo.","Hufafanua na kuimarisha hoja."]
+},
+{
+g:"Grade 9",a:"Mathematics",t:"Linear Equations",
+o:"Form and solve simple linear equations.",
+n:["An equation is a mathematical statement showing that two expressions are equal.","A variable represents an unknown value.","The solution is the value that makes the equation true.","Performing the same operation on both sides maintains equality.","Inverse operations help isolate the variable.","Always check a solution by substituting it into the original equation."],
+e:["x + 5 = 12; x = 7.","3x = 18; x = 6.","2x + 4 = 10; x = 3."],
+act:"Solve five equations and verify each answer by substitution.",
+q:["Solve x + 8 = 15.","Solve 4x = 28.","Solve 2x + 3 = 11."],
+ans:["x = 7.","x = 7.","x = 4."]
+},
+{
+g:"Grade 9",a:"Integrated Science",t:"Energy and Its Transformation",
+o:"Describe energy forms and explain energy transformations.",
+n:["Energy is the ability to do work or cause change.","Forms of energy include heat, light, sound, chemical, electrical and kinetic energy.","Potential energy is stored energy due to position or configuration.","Kinetic energy is energy associated with motion.","Energy can change from one form to another.","Energy conservation means energy cannot be created or destroyed, but it can be transformed.","Energy efficiency involves reducing unnecessary energy losses."],
+e:["A bulb changes electrical energy into light and heat.","A moving ball has kinetic energy.","A battery stores chemical energy."],
+act:"Identify energy transformations in household and school devices.",
+q:["What is energy?","Differentiate kinetic and potential energy.","Give an example of energy transformation."],
+ans:["The ability to do work or cause change.","Kinetic is energy of motion; potential is stored energy.","A bulb changes electrical energy into light and heat."]
+},
+{
+g:"Grade 9",a:"Social Studies",t:"Peace, Conflict and Conflict Resolution",
+o:"Explain causes of conflict and peaceful ways of resolving disputes.",
+n:["Conflict occurs when people or groups have opposing interests, needs or opinions.","Conflicts may arise from misunderstanding, competition or unfair treatment.","Negotiation involves discussing an issue to reach agreement.","Mediation uses a neutral person to help parties resolve a disagreement.","Dialogue encourages listening and mutual understanding.","Peaceful conflict resolution protects relationships and promotes cooperation."],
+e:["A class disagreement resolved through discussion.","A community dispute handled through mediation."],
+act:"Role-play a disagreement and demonstrate negotiation and mediation.",
+q:["What is conflict?","What is mediation?","Name two peaceful methods of resolving conflict."],
+ans:["A disagreement arising from opposing interests or views.","A process where a neutral person helps parties resolve a dispute.","Dialogue and negotiation."]
+},
+{
+g:"Grade 9",a:"Agriculture",t:"Agribusiness and Farm Records",
+o:"Explain the importance of business skills and records in farming.",
+n:["Agribusiness involves business activities related to agriculture.","Farm records provide information about farm operations.","Production records show quantities produced.","Sales records show produce sold and income received.","Expense records show money spent on farm activities.","A simple profit calculation compares income with expenses.","Accurate records support planning and decision-making."],
+e:["Sales: KSh 5,000.","Expenses: KSh 3,000.","Profit: KSh 2,000."],
+act:"Prepare a simple farm income and expenditure record using sample figures.",
+q:["What is agribusiness?","Why are farm records important?","Calculate profit if income is KSh 8,000 and expenses are KSh 5,000."],
+ans:["Business activities related to agriculture.","They help monitor operations and make decisions.","KSh 3,000."]
+},
+{
+g:"Grade 9",a:"Pre-Technical Studies",t:"Product Development and Evaluation",
+o:"Develop and assess a simple product using a design process.",
+n:["Product development involves turning an idea into a useful product.","Identify the need or problem before designing.","Generate possible solutions and select a suitable design.","Prepare drawings and a list of materials.","Construct a prototype using safe methods.","Test the product against the original requirements.","Evaluate the result and identify improvements."],
+e:["A storage container made from suitable recycled materials.","A simple phone stand designed to hold a device safely."],
+act:"Design, construct and evaluate a useful classroom product under teacher supervision.",
+q:["What is a prototype?","Why do we test a product?","What is product evaluation?"],
+ans:["An early model of a product.","To check whether it works and meets requirements.","Assessing a product's performance and identifying improvements."]
+},
+{
+g:"Grade 9",a:"Business Studies",t:"Business Planning and Financial Literacy",
+o:"Explain simple budgeting and business planning.",
+n:["A budget is a plan for expected income and expenditure.","Income is money received.","Expenditure is money spent.","Savings are amounts set aside for future use.","A business plan explains business goals, customers, resources and activities.","Financial literacy helps people make informed money decisions.","Responsible borrowing requires understanding repayment obligations and costs."],
+e:["Income: KSh 10,000.","Expenses: KSh 7,000.","Balance: KSh 3,000."],
+act:"Prepare a simple weekly budget using realistic sample income and expenses.",
+q:["What is a budget?","What are savings?","Why should borrowing costs be understood?"],
+ans:["A plan for expected income and expenditure.","Money set aside for future use.","To understand repayment obligations and avoid unsuitable debt."]
+},
+{
+g:"Grade 9",a:"Computer Studies",t:"Digital Citizenship and Data Protection",
+o:"Use digital technology responsibly and protect information.",
+n:["Digital citizenship means responsible use of digital technology.","Personal data includes information that can identify a person.","Users should not share passwords or private information carelessly.","Strong passwords should be unique and difficult to guess.","Copyright protects creators' original work.","Plagiarism is presenting another person's work as your own.","Cyberbullying involves using digital technology to harass or harm others.","Report unsafe online behaviour to a trusted adult or responsible authority."],
+e:["Ask permission before sharing another person's photograph.","Credit the creator of material used in an assignment.","Use privacy settings responsibly."],
+act:"Create a digital citizenship pledge for your class.",
+q:["What is digital citizenship?","What is plagiarism?","Give two ways of protecting personal data."],
+ans:["Responsible use of digital technology.","Presenting another person's work as your own.","Use strong passwords and avoid sharing private information."]
+},
+{
+g:"Grade 9",a:"Creative Arts and Sports",t:"Sportsmanship and Teamwork",
+o:"Demonstrate teamwork, discipline and fair play.",
+n:["Sportsmanship means showing fairness and respect during sporting activities.","Teamwork involves working together towards a shared goal.","Rules ensure fairness and safety in games.","Discipline helps participants follow instructions and practise consistently.","Respect opponents, officials and teammates.","Physical activity supports physical, mental and social well-being."],
+e:["Accepting a referee's decision respectfully.","Encouraging teammates.","Following game rules."],
+act:"Participate in a team game and assess how well the team cooperates.",
+q:["What is sportsmanship?","What is teamwork?","Why are rules important in games?"],
+ans:["Fairness and respect in sporting activities.","Working together towards a shared goal.","They promote fairness and safety."]
+},
+{
+g:"Grade 9",a:"CRE",t:"Christian Responsibility in Society",
+o:"Apply Christian teachings to social and moral issues.",
+n:["Christian responsibility includes acting with love, honesty and justice.","Christians are encouraged to care for vulnerable people.","Stewardship involves responsible use of resources and care for creation.","Forgiveness and peaceful dialogue can help resolve disagreements.","Integrity means doing what is right even when no one is watching.","Service involves helping others and contributing positively to society."],
+e:["Supporting a person in need.","Protecting the environment.","Rejecting dishonesty and unfair treatment."],
+act:"Discuss a community challenge and propose a response guided by Christian values.",
+q:["What is integrity?","What is stewardship?","Name two Christian values that promote peace."],
+ans:["Doing what is right even when no one is watching.","Responsible care of resources and creation.","Forgiveness and love."]
+}
+];
+
+const root=document.getElementById("elimuplex-junior");
+const grade=root.querySelector("#ej-grade");
+const area=root.querySelector("#ej-area");
+const search=root.querySelector("#ej-search");
+const results=root.querySelector("#ej-results");
+
+function element(tag,text,parent){
+const el=document.createElement(tag);
+el.textContent=text;
+parent.appendChild(el);
+return el;
+}
+
+function render(){
+const g=grade.value,a=area.value,s=search.value.toLowerCase().trim();
+const chosen=lessons.filter(x=>
+(g==="all"||x.g===g)&&
+(a==="all"||x.a===a)&&
+(x.t+" "+x.a+" "+x.n.join(" ")).toLowerCase().includes(s)
+);
+results.replaceChildren();
+element("p",chosen.length+" lessons found.",results);
+
+chosen.forEach(x=>{
+const card=document.createElement("article");
+element("h3",x.t,card);
+element("p",x.g+" | "+x.a,card);
+element("h4","Learning objectives",card);
+element("p",x.o,card);
+element("h4","Detailed notes",card);
+const list=document.createElement("ul");
+x.n.forEach(v=>element("li",v,list));
+card.appendChild(list);
+element("h4","Examples",card);
+const examples=document.createElement("ul");
+x.e.forEach(v=>element("li",v,examples));
+card.appendChild(examples);
+element("h4","Learning activity",card);
+element("p",x.act,card);
+element("h4","Revision questions",card);
+x.q.forEach((v,i)=>element("p",(i+1)+". "+v,card));
+
+const btn=element("button","Show answers",card);
+const box=document.createElement("div");
+box.className="answers";
+x.ans.forEach((v,i)=>element("p",(i+1)+". "+v,box));
+btn.addEventListener("click",()=>{
+const open=box.style.display==="block";
+box.style.display=open?"none":"block";
+btn.textContent=open?"Show answers":"Hide answers";
+});
+card.appendChild(box);
+results.appendChild(card);
+});
+}
+
+grade.addEventListener("change",render);
+area.addEventListener("change",render);
+search.addEventListener("input",render);
+render();
+})();
+</script>
+</section>
+
 </body>
 </html>
