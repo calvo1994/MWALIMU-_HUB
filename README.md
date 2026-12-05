@@ -304,6 +304,15 @@ function markPretechQuiz(){
 <button type="button" onclick="markPretechQuiz()" style="padding:12px;background:#14532d;color:white;border:0;border-radius:8px;">Submit Answers</button>
 </form>
 <h3 id="pretech-score"></h3>
+<section id="pretech-assessment" style="padding:20px;background:#fff;border-radius:12px;margin:20px 0;">
+<h2>Grade 7 Pre-Technical Studies Assessment</h2>
+<p>Answer all 10 questions and check your score.</p>
+
+<form id="pretech-quiz">
+<div id="quiz-questions"></div>
+<button type="button" onclick="markPretechQuiz()" style="padding:12px;background:#14532d;color:white;border:0;border-radius:8px;">Submit Answers</button>
+</form>
+<h3 id="pretech-score"></h3>
 
 </body>
 
