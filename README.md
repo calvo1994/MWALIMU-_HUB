@@ -322,6 +322,45 @@ function markPretechQuiz(){
 <button type="button" onclick="markPretechQuiz()" style="padding:12px;background:#14532d;color:white;border:0;border-radius:8px;">Submit Answers</button>
 </form>
 <h3 id="pretech-score"></h3>
+<section id="student-dashboard" style="padding:20px;background:#eaf2ff;border-radius:14px;margin:20px 0;">
+<h2>MWALIMU HUB – Student Dashboard</h2>
+<p>Welcome! Enter your details to access your learning centre.</p>
+
+<label>Student Name</label>
+<input id="student-name" type="text" placeholder="Enter your full name" style="display:block;width:95%;padding:12px;margin:8px 0;">
+
+<label>Select Grade</label>
+<select id="student-grade" style="display:block;width:100%;padding:12px;margin:8px 0;">
+<option value="">Choose Grade</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+</select>
+
+<button onclick="openStudentDashboard()" style="padding:12px;background:#14532d;color:white;border:0;border-radius:8px;">
+Enter Learning Centre
+</button>
+
+<div id="student-welcome" style="margin-top:15px;"></div>
+</section>
+
+<script>
+function openStudentDashboard(){
+ const name=document.getElementById("student-name").value.trim();
+ const grade=document.getElementById("student-grade").value;
+ const welcome=document.getElementById("student-welcome");
+
+ if(!name || !grade){
+  welcome.textContent="Please enter your name and select your grade.";
+  return;
+ }
+
+ welcome.innerHTML="<h3>Welcome, "+name.replace(/[&<>"']/g,"")+
+ "!</h3><p>You have selected "+grade+
+ ".</p><p>Your learning journey starts here!</p>";
+}
+</script>
+
 
 </body>
 
